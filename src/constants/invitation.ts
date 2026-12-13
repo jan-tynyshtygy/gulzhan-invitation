@@ -21,7 +21,7 @@ export const IMAGE_DIMENSIONS = {
  * Change EVENT_TIME (e.g. '18:00') whenever an exact banquet hour is announced.
  */
 export const EVENT_DATE = '2027-01-01';
-export const EVENT_TIME = '00:00';
+export const EVENT_TIME = '14:00';
 
 /**
  * Single editable WhatsApp configuration variable for direct RSVP confirmations.
@@ -31,6 +31,7 @@ export const WHATSAPP_NUMBER = '77021552222';
 
 export const EVENT_INFO = {
   dateNumeric: '01.01.2027',
+  time: EVENT_TIME,
   dateFormatted: '1 қаңтар 2027 жыл',
   hostSignature: 'Қуаныш иесі — Гүлжан бауырыңыз!',
   street: 'Улица Алмас кылыш, 6',

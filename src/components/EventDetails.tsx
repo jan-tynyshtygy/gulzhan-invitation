@@ -18,10 +18,16 @@ export function EventDetails() {
 
         <h2
           id="event-details-heading"
-          className="font-serif text-[46px] sm:text-[60px] leading-none font-semibold tracking-[0.04em] tabular-nums text-champagne-dark"
+          className="font-serif text-[46px] sm:text-[60px] leading-none font-semibold tracking-[0.04em] tabular-nums lining-nums text-champagne-dark"
         >
           {EVENT_INFO.dateNumeric}
         </h2>
+        <p
+          data-testid="event-time-display"
+          className="mt-2.5 font-serif text-[34px] sm:text-[42px] leading-none font-semibold tracking-[0.08em] tabular-nums lining-nums text-champagne-dark"
+        >
+          {EVENT_INFO.time}
+        </p>
         <p className="mt-3 font-serif text-[23px] sm:text-[28px] font-medium text-[#3B2A22]">
           {EVENT_INFO.dateFormatted}
         </p>

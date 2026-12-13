@@ -7,11 +7,11 @@ import {
   getEventTargetTimestamp,
 } from './countdown';
 
-test('getEventTargetTimestamp computes January 1, 2027 in visitor local time and supports editable EVENT_TIME', () => {
-  assert.equal(EVENT_TIME, '00:00');
+test('getEventTargetTimestamp computes January 1, 2027 14:00 in visitor local time and supports editable EVENT_TIME', () => {
+  assert.equal(EVENT_TIME, '14:00');
 
   const defaultTarget = getEventTargetTimestamp();
-  assert.equal(defaultTarget, new Date(2027, 0, 1, 0, 0, 0, 0).getTime());
+  assert.equal(defaultTarget, new Date(2027, 0, 1, 14, 0, 0, 0).getTime());
 
   const eveningTarget = getEventTargetTimestamp('18:30');
   assert.equal(eveningTarget, new Date(2027, 0, 1, 18, 30, 0, 0).getTime());
