@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ASSETS } from '../constants/invitation';
+import { ASSETS, IMAGE_DIMENSIONS } from '../constants/invitation';
 import {
   CLUSTER_FLOWERS,
   HERO_SIDE_FLOWERS,
@@ -248,8 +248,12 @@ export function FloralChoreography({
               <img
                 src={ASSETS.silkFlower}
                 alt=""
+                width={IMAGE_DIMENSIONS.silkFlower.width}
+                height={IMAGE_DIMENSIONS.silkFlower.height}
+                loading="eager"
+                decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain drop-shadow-[0_10px_20px_rgba(92,58,34,0.18)]"
+                className="w-full h-full object-contain object-center drop-shadow-[0_10px_20px_rgba(92,58,34,0.18)]"
               />
             </div>
           ))}
@@ -276,8 +280,12 @@ export function FloralChoreography({
               <img
                 src={ASSETS.silkFlower}
                 alt=""
+                width={IMAGE_DIMENSIONS.silkFlower.width}
+                height={IMAGE_DIMENSIONS.silkFlower.height}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain drop-shadow-[0_8px_18px_rgba(92,58,34,0.16)]"
+                className="w-full h-full object-contain object-center drop-shadow-[0_8px_18px_rgba(92,58,34,0.16)]"
               />
             </div>
           ))}
@@ -336,8 +344,12 @@ export function FloralChoreography({
               <img
                 src={ASSETS.silkFlower}
                 alt=""
+                width={IMAGE_DIMENSIONS.silkFlower.width}
+                height={IMAGE_DIMENSIONS.silkFlower.height}
+                loading="eager"
+                decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain drop-shadow-[0_12px_22px_rgba(92,58,34,0.2)]"
+                className="w-full h-full object-contain object-center drop-shadow-[0_12px_22px_rgba(92,58,34,0.2)]"
               />
             </div>
           ))}

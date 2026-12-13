@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ASSETS } from '../constants/invitation';
+import { ASSETS, IMAGE_DIMENSIONS, INVITATION_COPY } from '../constants/invitation';
 
 export type CurtainState = 'closed' | 'opening' | 'open';
 export type CurtainPhase = 'closed' | 'parting' | 'open';
@@ -40,6 +40,7 @@ export function CurtainStage({
   const rightPanelRef = useRef<HTMLDivElement | null>(null);
   const leftSheerRef = useRef<HTMLDivElement | null>(null);
   const rightSheerRef = useRef<HTMLDivElement | null>(null);
+  const curtainTitleRef = useRef<HTMLDivElement | null>(null);
   const heroDepthRef = useRef<HTMLDivElement | null>(null);
   const tapOverlayRef = useRef<HTMLButtonElement | null>(null);
   const hasTriggeredRef = useRef(initialMode === 'open');
@@ -55,6 +56,9 @@ export function CurtainStage({
 
     if (instant || prefersReduced) {
       gsap.set(tapOverlayRef.current, { pointerEvents: 'none' });
+      if (curtainTitleRef.current) {
+        gsap.set(curtainTitleRef.current, { opacity: 0, visibility: 'hidden' });
+      }
       gsap.set(leftPanelRef.current, { xPercent: -108, scaleX: 0.66, skewX: 0, rotateY: 0 });
       gsap.set(rightPanelRef.current, { xPercent: 108, scaleX: 0.66, skewX: 0, rotateY: 0 });
       gsap.set(leftSheerRef.current, { xPercent: -110, scaleX: 0.66 });
@@ -73,6 +77,7 @@ export function CurtainStage({
 
     const tl = gsap.timeline({
       onComplete: () => {
+        gsap.set(curtainTitleRef.current, { opacity: 0, visibility: 'hidden' });
         gsap.set(curtainLayerRef.current, { opacity: 0, visibility: 'hidden' });
         setCurtainPhase('open');
         setCurtainState('open');
@@ -82,6 +87,25 @@ export function CurtainStage({
     tlRef.current = tl;
 
     tl.addLabel('curtainsPart', 0);
+
+    // Smoothly fade the closed-curtain gold title opacity down to 0 as curtains begin parting
+    if (curtainTitleRef.current) {
+      tl.to(
+        curtainTitleRef.current,
+        {
+          opacity: 0,
+          scale: 0.97,
+          duration: 1.05,
+          ease: 'power2.out',
+          onComplete: () => {
+            if (curtainTitleRef.current) {
+              gsap.set(curtainTitleRef.current, { visibility: 'hidden' });
+            }
+          },
+        },
+        'curtainsPart'
+      );
+    }
 
     // Left & right independent photorealistic curtain panels glide completely off-screen
     tl.to(
@@ -269,21 +293,27 @@ export function CurtainStage({
           <img
             src={ASSETS.curtainPhoto}
             alt=""
+            width={IMAGE_DIMENSIONS.curtainPhoto.width}
+            height={IMAGE_DIMENSIONS.curtainPhoto.height}
             data-testid="curtain-photo-left-img"
             referrerPolicy="no-referrer"
             className="md:hidden absolute top-0 left-0 w-[200%] max-w-none h-full object-cover object-top select-none"
             loading="eager"
             decoding="async"
+            fetchPriority="high"
           />
           {/* Desktop: aspect-preserved left half flush with exact center seam, seamlessly feathered into silk */}
           <div className="hidden md:block absolute top-0 right-0 h-full aspect-[425/1850] overflow-hidden">
             <img
               src={ASSETS.curtainPhoto}
               alt=""
+              width={IMAGE_DIMENSIONS.curtainPhoto.width}
+              height={IMAGE_DIMENSIONS.curtainPhoto.height}
               referrerPolicy="no-referrer"
               className="absolute top-0 left-0 w-[200%] max-w-none h-full object-cover object-top select-none"
               loading="eager"
               decoding="async"
+              fetchPriority="high"
             />
             <div
               className="absolute inset-y-0 left-0 w-16"
@@ -319,21 +349,27 @@ export function CurtainStage({
           <img
             src={ASSETS.curtainPhoto}
             alt=""
+            width={IMAGE_DIMENSIONS.curtainPhoto.width}
+            height={IMAGE_DIMENSIONS.curtainPhoto.height}
             data-testid="curtain-photo-right-img"
             referrerPolicy="no-referrer"
             className="md:hidden absolute top-0 right-0 w-[200%] max-w-none h-full object-cover object-top select-none"
             loading="eager"
             decoding="async"
+            fetchPriority="high"
           />
           {/* Desktop: aspect-preserved right half flush with exact center seam, seamlessly feathered into silk */}
           <div className="hidden md:block absolute top-0 left-0 h-full aspect-[425/1850] overflow-hidden">
             <img
               src={ASSETS.curtainPhoto}
               alt=""
+              width={IMAGE_DIMENSIONS.curtainPhoto.width}
+              height={IMAGE_DIMENSIONS.curtainPhoto.height}
               referrerPolicy="no-referrer"
               className="absolute top-0 right-0 w-[200%] max-w-none h-full object-cover object-top select-none"
               loading="eager"
               decoding="async"
+              fetchPriority="high"
             />
             <div
               className="absolute inset-y-0 right-0 w-16"
@@ -352,9 +388,55 @@ export function CurtainStage({
           />
         </div>
 
+        {/* Centered Luxury Gold Serif Title strictly on the closed curtain surface; fades to opacity 0 as curtains part */}
+        {curtainState !== 'open' && (
+          <div
+            ref={curtainTitleRef}
+            data-testid="curtain-center-title"
+            className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-5 sm:px-10 pt-[12svh] sm:pt-[14svh] ${panelWillChange}`}
+          >
+            <div className="relative text-center max-w-[92vw] sm:max-w-[780px] px-4 py-5 sm:px-10 sm:py-7">
+              {/* Seamless unclipped sunlit silk glow (zero oval/pill outline) so gold foil floats naturally on silk */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-16 -inset-y-12 -z-10"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 52% 48% at 50% 50%, rgba(255, 250, 241, 0.72) 0%, rgba(250, 240, 224, 0.34) 42%, rgba(250, 240, 224, 0) 74%)',
+                }}
+              />
+              {/* Delicate symmetrical gold top accent rule */}
+              <div
+                aria-hidden="true"
+                className="mx-auto mb-4 sm:mb-5 h-[1px] w-28 sm:w-44"
+                style={{
+                  background:
+                    'linear-gradient(90deg, transparent 0%, #B88B44 35%, #E3C17F 50%, #B88B44 65%, transparent 100%)',
+                }}
+              />
+              <h1 className="font-serif uppercase lining-nums text-center select-none">
+                <span className="block text-[clamp(38px,11vw,52px)] sm:text-[66px] leading-[1.06] font-bold tracking-[0.14em] text-hero-champagne-title drop-shadow-[0_2px_12px_rgba(255,250,240,0.96)] drop-shadow-[0_1px_2px_rgba(74,45,16,0.32)]">
+                  {INVITATION_COPY.curtainTitleLine1}
+                </span>
+                <span className="block mt-3 sm:mt-4 text-[clamp(20px,5.6vw,27px)] sm:text-[40px] leading-[1.22] font-semibold tracking-[0.08em] sm:tracking-[0.1em] text-hero-champagne-title drop-shadow-[0_2px_12px_rgba(255,250,240,0.96)] drop-shadow-[0_1px_2px_rgba(74,45,16,0.3)]">
+                  {INVITATION_COPY.curtainTitleLine2}
+                </span>
+              </h1>
+              {/* Delicate symmetrical gold bottom accent rule */}
+              <div
+                aria-hidden="true"
+                className="mx-auto mt-4 sm:mt-5 h-[1px] w-28 sm:w-44"
+                style={{
+                  background:
+                    'linear-gradient(90deg, transparent 0%, #B88B44 35%, #E3C17F 50%, #B88B44 65%, transparent 100%)',
+                }}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Accessible Interactive Tap Layer over Closed Curtain — completely text-free */}
+      {/* Accessible Interactive Tap Layer over Closed Curtain */}
       <button
         ref={tapOverlayRef}
         type="button"

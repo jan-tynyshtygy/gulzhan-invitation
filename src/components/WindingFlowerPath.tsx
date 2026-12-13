@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin';
-import { ASSETS } from '../constants/invitation';
+import { ASSETS, IMAGE_DIMENSIONS } from '../constants/invitation';
 import { computeWindingFlowerViewportState } from '../utils/floralChoreography';
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
@@ -190,8 +190,12 @@ export function WindingFlowerPath({ storyRef }: WindingFlowerPathProps) {
         <img
           src={ASSETS.silkFlower}
           alt=""
+          width={IMAGE_DIMENSIONS.silkFlower.width}
+          height={IMAGE_DIMENSIONS.silkFlower.height}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-contain drop-shadow-[0_8px_18px_rgba(122,86,52,0.18)]"
+          className="w-full h-full object-contain object-center drop-shadow-[0_8px_18px_rgba(122,86,52,0.18)]"
         />
       </div>
     </>

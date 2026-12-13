@@ -1,11 +1,19 @@
 export const ASSETS = {
-  curtainPhoto: '/assets/aistudio/A3E99AD7-23EB-4B9D-B43E-4418536931A8_0e11e4f9.png',
-  curtainReference: '/assets/aistudio/IMG_4190_fc2b5bdf.jpeg',
-  heroCompositePortrait: '/assets/aistudio/B2F07A71-DBB9-42D0-B1A6-81D17DE187D2_9e5bb581.png',
+  curtainPhoto: '/assets/aistudio/A3E99AD7-23EB-4B9D-B43E-4418536931A8_0e11e4f9.webp',
+  curtainReference: '/assets/aistudio/IMG_4190_fc2b5bdf.webp',
+  heroCompositePortrait: '/assets/aistudio/image_ccc54640.png',
   motherDaughterPortrait: '/assets/aistudio/86680bc9-47bd-49e8-bfb1-1e38a0f82369_4404b37d.jpeg',
-  littleGirlFullBody: '/assets/aistudio/34A3BEAC-3750-465D-AA3C-FB544F2283F6_7e38ff99.png',
-  silkFlower: '/assets/aistudio/BC2402F3-5236-4A18-93FF-8E29A40DE1E2_5bfa7b52.png',
+  littleGirlFullBody: '/assets/aistudio/34A3BEAC-3750-465D-AA3C-FB544F2283F6_7e38ff99.webp',
+  silkFlower: '/assets/aistudio/BC2402F3-5236-4A18-93FF-8E29A40DE1E2_5bfa7b52.webp',
   backgroundMusicMp3: '/assets/aistudio/__________________-___________62cba219.mp3',
+} as const;
+
+export const IMAGE_DIMENSIONS = {
+  curtainPhoto: { width: 850, height: 1850 },
+  heroCompositePortrait: { width: 1254, height: 1254 },
+  littleGirlFullBody: { width: 1086, height: 1448 },
+  silkFlower: { width: 512, height: 512 },
+  curtainReference: { width: 720, height: 1280 },
 } as const;
 
 /**
@@ -32,6 +40,8 @@ export const EVENT_INFO = {
 } as const;
 
 export const INVITATION_COPY = {
+  curtainTitleLine1: '40 ЖАС',
+  curtainTitleLine2: 'ФАТИМА ТҰСАУКЕСЕРІ',
   heroHeadingLine1: 'БАЛАПАНЫМНЫҢ ТҰСАУЫ,',
   heroHeadingLine2: 'АНАСЫНЫҢ ЖАҢА БЕЛЕСІ',
   personalGreeting: 'Құрметтім!',

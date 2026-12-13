@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ASSETS, INVITATION_COPY } from '../constants/invitation';
+import { ASSETS, IMAGE_DIMENSIONS, INVITATION_COPY } from '../constants/invitation';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -88,27 +88,41 @@ export function HeroPortrait({ clusterAnchorRef }: HeroPortraitProps) {
         }}
       />
 
-      {/* Full-Screen Frameless Composite Portrait — occupies full hero height with smooth champagne bottom dissolve */}
-      <div className="relative w-full h-[96svh] sm:h-[98svh] min-h-[680px] max-h-[960px] flex justify-center overflow-hidden">
+      {/* Full-Screen Frameless Composite Portrait — exact 1:1 square aspect ratio (1254x1254) with object-contain object-top
+          so zero pixels, faces, or details are cropped or stretched on mobile or desktop */}
+      <div className="relative w-full h-[94svh] sm:h-[98svh] min-h-[680px] max-h-[960px] flex items-start justify-center overflow-hidden bg-[#FBF7F0]">
         <div
           ref={portraitParallaxRef}
           style={{ transformOrigin: 'center 28%' }}
-          className="relative w-full md:max-w-[780px] h-full"
+          className="relative w-full aspect-square md:w-auto md:h-[74svh] md:max-h-[660px] md:aspect-square shrink-0 bg-[#F7EFE2]"
         >
           <img
             src={ASSETS.heroCompositePortrait}
             alt="Анасы мен қызының мерекелік портреті"
+            width={IMAGE_DIMENSIONS.heroCompositePortrait.width}
+            height={IMAGE_DIMENSIONS.heroCompositePortrait.height}
             data-testid="hero-composite-portrait"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-[50%_10%] sm:object-[50%_12%] block select-none"
+            className="w-full h-full object-contain object-top block select-none"
             loading="eager"
             decoding="async"
+            fetchPriority="high"
+          />
+
+          {/* Seamless bottom dissolve anchored to the lower skirt edge so portrait melts into the champagne floral canvas */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%]"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(251, 247, 240, 0) 0%, rgba(251, 247, 240, 0.72) 62%, #FBF7F0 100%)',
+            }}
           />
 
           {/* Soft horizontal ivory feathering on wide desktop viewports */}
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-28"
+            className="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-24"
             style={{
               background:
                 'linear-gradient(90deg, #FBF7F0 0%, rgba(251, 247, 240, 0.72) 45%, rgba(251, 247, 240, 0) 100%)',
@@ -116,7 +130,7 @@ export function HeroPortrait({ clusterAnchorRef }: HeroPortraitProps) {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden md:block absolute inset-y-0 right-0 w-28"
+            className="pointer-events-none hidden md:block absolute inset-y-0 right-0 w-24"
             style={{
               background:
                 'linear-gradient(270deg, #FBF7F0 0%, rgba(251, 247, 240, 0.72) 45%, rgba(251, 247, 240, 0) 100%)',
@@ -124,22 +138,22 @@ export function HeroPortrait({ clusterAnchorRef }: HeroPortraitProps) {
           />
         </div>
 
-        {/* Smooth champagne-cream bottom gradient starting safely below both faces */}
+        {/* Smooth champagne-cream lower stage wash safely below both faces */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] sm:h-[40%]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] sm:h-[40%]"
           style={{
             background:
-              'linear-gradient(180deg, rgba(251, 247, 240, 0) 0%, rgba(248, 240, 226, 0.65) 30%, rgba(251, 247, 240, 0.96) 66%, #FBF7F0 100%)',
+              'linear-gradient(180deg, rgba(251, 247, 240, 0) 0%, rgba(248, 240, 226, 0.52) 26%, rgba(251, 247, 240, 0.96) 58%, #FBF7F0 100%)',
           }}
         />
 
-        {/* Anchor positioned at ~57% height (safely BELOW mother's & daughter's faces) where the
+        {/* Anchor positioned safely BELOW mother's & daughter's faces where the
             abundant multi-layered 3D ivory floral field blankets the entire lower hero area */}
         <div
           ref={clusterAnchorRef}
           data-testid="flower-cluster-anchor"
-          className="pointer-events-none absolute inset-x-0 top-[57%] sm:top-[59%] bottom-0"
+          className="pointer-events-none absolute inset-x-0 top-[46%] sm:top-[58%] bottom-0"
           aria-hidden="true"
         />
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ASSETS, EVENT_INFO, INVITATION_COPY } from '../constants/invitation';
+import { ASSETS, EVENT_INFO, IMAGE_DIMENSIONS, INVITATION_COPY } from '../constants/invitation';
 import { KazakhCrestDivider, SilkPetal } from './KazakhOrnaments';
 
 const GOLD_PARTICLES = [
@@ -35,18 +35,27 @@ export function FinalSection() {
         }}
       />
 
-      {/* Subtle artistic Kazakh horizon tint from approved reference image at bottom */}
+      {/* Subtle artistic Kazakh horizon tint from approved reference image at bottom (lazy-loaded WebP) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 -z-10 opacity-[0.18]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 -z-10 opacity-[0.18] overflow-hidden"
         style={{
-          backgroundImage: `url(${ASSETS.curtainReference})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center bottom',
           maskImage: 'linear-gradient(to top, black 0%, transparent 100%)',
           WebkitMaskImage: 'linear-gradient(to top, black 0%, transparent 100%)',
         }}
-      />
+      >
+        <img
+          src={ASSETS.curtainReference}
+          alt=""
+          width={IMAGE_DIMENSIONS.curtainReference.width}
+          height={IMAGE_DIMENSIONS.curtainReference.height}
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-bottom select-none"
+        />
+      </div>
 
       {/* Shimmering champagne-gold micro-particles */}
       {GOLD_PARTICLES.map((p) => (
@@ -104,20 +113,32 @@ export function FinalSection() {
           <img
             src={ASSETS.silkFlower}
             alt=""
+            width={IMAGE_DIMENSIONS.silkFlower.width}
+            height={IMAGE_DIMENSIONS.silkFlower.height}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
-            className="w-12 h-12 sm:w-14 sm:h-14 object-contain -rotate-18 drop-shadow-[0_6px_12px_rgba(92,58,34,0.14)]"
+            className="w-12 h-12 sm:w-14 sm:h-14 object-contain object-center -rotate-18 drop-shadow-[0_6px_12px_rgba(92,58,34,0.14)]"
           />
           <img
             src={ASSETS.silkFlower}
             alt=""
+            width={IMAGE_DIMENSIONS.silkFlower.width}
+            height={IMAGE_DIMENSIONS.silkFlower.height}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
-            className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-[0_8px_16px_rgba(92,58,34,0.16)]"
+            className="w-16 h-16 sm:w-20 sm:h-20 object-contain object-center drop-shadow-[0_8px_16px_rgba(92,58,34,0.16)]"
           />
           <img
             src={ASSETS.silkFlower}
             alt=""
+            width={IMAGE_DIMENSIONS.silkFlower.width}
+            height={IMAGE_DIMENSIONS.silkFlower.height}
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
-            className="w-12 h-12 sm:w-14 sm:h-14 object-contain rotate-18 drop-shadow-[0_6px_12px_rgba(92,58,34,0.14)]"
+            className="w-12 h-12 sm:w-14 sm:h-14 object-contain object-center rotate-18 drop-shadow-[0_6px_12px_rgba(92,58,34,0.14)]"
           />
         </div>
 

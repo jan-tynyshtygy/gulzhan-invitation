@@ -1,5 +1,5 @@
-import React from 'react';
-import { ASSETS, INVITATION_COPY } from '../constants/invitation';
+import React, { useEffect, useRef, useState } from 'react';
+import { ASSETS, IMAGE_DIMENSIONS, INVITATION_COPY } from '../constants/invitation';
 import { KazakhCrestDivider } from './KazakhOrnaments';
 
 /**
@@ -8,6 +8,15 @@ import { KazakhCrestDivider } from './KazakhOrnaments';
  * walking toward the viewer with her traditional black-and-white ala zhip.
  */
 export function PersonalInvitation() {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setIsLoaded(true);
+    }
+  }, []);
+
   return (
     <section
       aria-labelledby="personal-invitation-heading"
@@ -31,58 +40,68 @@ export function PersonalInvitation() {
         </p>
       </div>
 
-      {/* Full-body portrait of the little girl walking toward the viewer — 100% uncropped (object-contain),
-          filling the mobile screen generously and seamlessly feathered into the warm ivory-champagne background */}
+      {/* Full-body portrait of the little girl walking toward the viewer:
+          - Exact 3:4 aspect-ratio container matching 1086x1448 natural dimensions (0 layout shift)
+          - object-contain object-center guarantees 100% uncropped head-to-toe visibility
+            (headband, embroidered dress hem, ala zhip ribbons, and both shoes completely intact)
+          - Lazy-loaded WebP with warm champagne backdrop so there is never a white flash */}
       <figure
         data-testid="little-girl-portrait-figure"
-        className="relative mt-8 sm:mt-12 -mx-6 sm:mx-auto sm:max-w-[520px] overflow-hidden"
+        className="relative mt-8 sm:mt-12 -mx-4 sm:mx-auto sm:max-w-[500px] overflow-hidden"
         style={{
           background:
-            'radial-gradient(ellipse 82% 76% at 50% 48%, #FFFDF8 0%, #FAF1E3 48%, #FBF7F0 86%, rgba(251, 247, 240, 0) 100%)',
+            'radial-gradient(ellipse 84% 78% at 50% 48%, #FFFDF8 0%, #FAF1E3 50%, #FBF7F0 88%, rgba(251, 247, 240, 0) 100%)',
         }}
       >
-        <div className="relative w-full flex items-center justify-center py-3 sm:py-4 px-2 sm:px-4">
+        <div className="relative w-full aspect-[3/4] flex items-center justify-center bg-[#FBF7F0]">
           <img
+            ref={imgRef}
             src={ASSETS.littleGirlFullBody}
             alt="Ақ кестелі көйлек пен ала жіп таққан кішкентай қыздың қадам басқан сәті"
+            width={IMAGE_DIMENSIONS.littleGirlFullBody.width}
+            height={IMAGE_DIMENSIONS.littleGirlFullBody.height}
             data-testid="little-girl-portrait-img"
             referrerPolicy="no-referrer"
-            className="w-full h-auto max-h-[80svh] sm:max-h-[720px] object-contain object-center mx-auto block select-none"
-            loading="eager"
+            onLoad={() => setIsLoaded(true)}
+            className={`w-full h-full object-contain object-center block select-none transition-opacity duration-500 ease-out ${
+              isLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+            loading="lazy"
             decoding="async"
+            fetchPriority="low"
           />
 
-          {/* Subtle feathered top, bottom, left, and right champagne-ivory edge fades — never crops the girl */}
+          {/* Ultra-delicate edge feathering strictly along the outermost perimeter — never touches or veils her shoes or dress */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-10 sm:h-12"
+            className="pointer-events-none absolute inset-x-0 top-0 h-5"
             style={{
               background:
-                'linear-gradient(180deg, #FBF7F0 0%, rgba(251, 247, 240, 0.55) 45%, rgba(251, 247, 240, 0) 100%)',
+                'linear-gradient(180deg, #FBF7F0 0%, rgba(251, 247, 240, 0) 100%)',
             }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 sm:h-16"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-4"
             style={{
               background:
-                'linear-gradient(0deg, #FBF7F0 0%, rgba(251, 247, 240, 0.72) 42%, rgba(251, 247, 240, 0) 100%)',
+                'linear-gradient(0deg, #FBF7F0 0%, rgba(251, 247, 240, 0) 100%)',
             }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-12"
+            className="pointer-events-none absolute inset-y-0 left-0 w-4 sm:w-6"
             style={{
               background:
-                'linear-gradient(90deg, #FBF7F0 0%, rgba(251, 247, 240, 0.55) 45%, rgba(251, 247, 240, 0) 100%)',
+                'linear-gradient(90deg, #FBF7F0 0%, rgba(251, 247, 240, 0) 100%)',
             }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-12"
+            className="pointer-events-none absolute inset-y-0 right-0 w-4 sm:w-6"
             style={{
               background:
-                'linear-gradient(270deg, #FBF7F0 0%, rgba(251, 247, 240, 0.55) 45%, rgba(251, 247, 240, 0) 100%)',
+                'linear-gradient(270deg, #FBF7F0 0%, rgba(251, 247, 240, 0) 100%)',
             }}
           />
         </div>
