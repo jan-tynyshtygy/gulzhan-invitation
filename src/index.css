@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: #fbf7f0;
+    color: #3b2a22;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #fbf7f0;
+    color: #3b2a22;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Luxury champagne gold typography shimmer */
+.text-champagne-gold {
+  background: linear-gradient(
+    180deg,
+    #f6e5c3 0%,
+    #d7b57d 42%,
+    #b68c4f 78%,
+    #e5cb9b 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-champagne-dark {
+  background: linear-gradient(
+    180deg,
+    #8e642b 0%,
+    #c69b58 38%,
+    #a87a3b 70%,
+    #7e5622 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Rich warm dark champagne-gold foil specifically tuned for high-contrast hero headline legibility */
+.text-hero-champagne-title {
+  background: linear-gradient(
+    180deg,
+    #5f3b11 0%,
+    #a1702c 36%,
+    #7b4f18 68%,
+    #4c2d0a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Realistic multi-fold 3D ivory satin curtain fabric — symmetrical sculpted pleats */
+.satin-curtain-left {
+  background-color: #efe2cf;
+  background-image: linear-gradient(
+    90deg,
+    #d0b695 0%,
+    #f6efe3 8%,
+    #fffdf9 14%,
+    #d7be9e 23%,
+    #f8f1e6 31%,
+    #fffef9 38%,
+    #ceb28f 48%,
+    #f6efe4 56%,
+    #fffdf9 64%,
+    #d5bc9c 74%,
+    #f5ede1 82%,
+    #fffdfa 90%,
+    #c8ac89 97%,
+    #b69671 100%
+  );
+  box-shadow:
+    inset -24px 0 48px rgba(92, 24, 38, 0.14),
+    inset 16px 0 38px rgba(255, 253, 249, 0.55),
+    10px 0 36px rgba(59, 42, 34, 0.2);
+}
+
+.satin-curtain-right {
+  background-color: #efe2cf;
+  background-image: linear-gradient(
+    270deg,
+    #d0b695 0%,
+    #f6efe3 8%,
+    #fffdf9 14%,
+    #d7be9e 23%,
+    #f8f1e6 31%,
+    #fffef9 38%,
+    #ceb28f 48%,
+    #f6efe4 56%,
+    #fffdf9 64%,
+    #d5bc9c 74%,
+    #f5ede1 82%,
+    #fffdfa 90%,
+    #c8ac89 97%,
+    #b69671 100%
+  );
+  box-shadow:
+    inset 24px 0 48px rgba(92, 24, 38, 0.14),
+    inset -16px 0 38px rgba(255, 253, 249, 0.55),
+    -10px 0 36px rgba(59, 42, 34, 0.2);
+}
+
+/* Soft sheer secondary drape layer behind primary satin curtains */
+.satin-sheer-left {
+  background: linear-gradient(
+    90deg,
+    rgba(246, 239, 228, 0.92) 0%,
+    rgba(255, 253, 249, 0.85) 35%,
+    rgba(229, 212, 190, 0.72) 68%,
+    rgba(255, 253, 249, 0.35) 100%
+  );
+}
+
+.satin-sheer-right {
+  background: linear-gradient(
+    270deg,
+    rgba(246, 239, 228, 0.92) 0%,
+    rgba(255, 253, 249, 0.85) 35%,
+    rgba(229, 212, 190, 0.72) 68%,
+    rgba(255, 253, 249, 0.35) 100%
+  );
+}
+
+/* Subtle luxury silk petal & gold sparkle drift */
+@keyframes floatPetalGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6px, -10px, 0) rotate(12deg);
+  }
+}
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes tasselSway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.animate-petal-gentle {
+  animation: floatPetalGentle 7s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparklePulse 4.6s ease-in-out infinite;
+}
+
+.animate-tassel-sway {
+  transform-origin: top center;
+  animation: tasselSway 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal-gentle,
+  .animate-sparkle,
+  .animate-tassel-sway {
+    animation: none !important;
+  }
+}

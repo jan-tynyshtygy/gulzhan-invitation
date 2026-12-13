@@ -1,0 +1,8 @@
+{
+  "name": "Қырық жас & Тұсау кесер — Талғат – Гүлжан",
+  "description": "40 жылдық мерейтой және дәстүрлі қазақтың Тұсау кесер тойына арналған сәнді интерактивті шақыру — 1 қаңтар 2027 жыл, Шымкент.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
