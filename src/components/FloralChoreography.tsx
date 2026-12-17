@@ -65,6 +65,9 @@ export function FloralChoreography({
   const clusterFlowerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const heroSideFlowerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const pageSideFlowerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const openingScatterRef = useRef({ progress: isRevealed ? 1 : 0 });
+  const scrollHeroProgressRef = useRef(0);
+  const applyHeroFlowersRef = useRef<((p: number) => void) | null>(null);
 
   useEffect(() => {
     const pageEl = pageRef.current;
@@ -74,7 +77,7 @@ export function FloralChoreography({
     if (!pageEl || !anchorEl || !layerEl) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let currentHeroProgress = 0;
+    let currentHeroProgress = Math.max(openingScatterRef.current.progress, scrollHeroProgressRef.current);
     let currentPageProgress = 0;
 
     const applyHeroFlowers = (heroProgress: number) => {
@@ -161,20 +164,23 @@ export function FloralChoreography({
       });
     };
 
-    applyHeroFlowers(0);
+    applyHeroFlowersRef.current = applyHeroFlowers;
+    applyHeroFlowers(currentHeroProgress);
     applyPageSideFlowers(0);
 
-    // Fast dedicated hero ScrollTrigger: completes lower-hero garden burst & hero side drift smoothly
+    // Fast dedicated hero ScrollTrigger: combines smoothly with opening scatter so flowers stay gracefully parted
     const heroTrigger = ScrollTrigger.create({
       trigger: pageEl,
       start: 'top top',
       end: () => `+=${Math.min(340, Math.max(250, Math.round((window.innerHeight || 844) * 0.36)))}`,
       scrub: true,
       onUpdate: (self) => {
-        applyHeroFlowers(self.progress);
+        scrollHeroProgressRef.current = self.progress;
+        applyHeroFlowers(Math.max(openingScatterRef.current.progress, self.progress));
       },
       onRefresh: (self) => {
-        applyHeroFlowers(self.progress);
+        scrollHeroProgressRef.current = self.progress;
+        applyHeroFlowers(Math.max(openingScatterRef.current.progress, self.progress));
       },
     });
 
@@ -194,7 +200,7 @@ export function FloralChoreography({
 
     const handleResize = () => {
       ScrollTrigger.refresh();
-      applyHeroFlowers(heroTrigger.progress);
+      applyHeroFlowers(Math.max(openingScatterRef.current.progress, heroTrigger.progress));
       applyPageSideFlowers(pageTrigger.progress);
     };
 
@@ -206,12 +212,48 @@ export function FloralChoreography({
     window.addEventListener('resize', handleResize);
 
     return () => {
+      applyHeroFlowersRef.current = null;
       heroTrigger.kill();
       pageTrigger.kill();
       resizeObserver.disconnect();
       window.removeEventListener('resize', handleResize);
     };
   }, [pageRef, clusterAnchorRef]);
+
+  // Smoothly scatter lower-hero blossoms outward toward both sides as the curtains part
+  useEffect(() => {
+    if (!isRevealed) {
+      openingScatterRef.current.progress = 0;
+      applyHeroFlowersRef.current?.(0);
+      return;
+    }
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced || openingScatterRef.current.progress >= 0.99) {
+      openingScatterRef.current.progress = 1;
+      applyHeroFlowersRef.current?.(1);
+      return;
+    }
+
+    const tween = gsap.to(openingScatterRef.current, {
+      progress: 1,
+      duration: 2.35,
+      delay: 0.18,
+      ease: 'power2.inOut',
+      onUpdate: () => {
+        applyHeroFlowersRef.current?.(
+          Math.max(openingScatterRef.current.progress, scrollHeroProgressRef.current)
+        );
+      },
+    });
+
+    return () => {
+      tween.kill();
+    };
+  }, [isRevealed]);
 
   return (
     <>
@@ -253,7 +295,14 @@ export function FloralChoreography({
                 loading="eager"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain object-center drop-shadow-[0_10px_20px_rgba(140,72,90,0.16)]"
+                style={{ animationDelay: `${(idx % 6) * -1.1}s` }}
+                className={`w-full h-full object-contain object-center drop-shadow-[0_10px_20px_rgba(140,72,90,0.16)] ${
+                  idx % 3 === 0
+                    ? 'animate-blossom-breeze-a'
+                    : idx % 3 === 1
+                    ? 'animate-blossom-breeze-b'
+                    : 'animate-blossom-breeze-c'
+                }`}
               />
             </div>
           ))}
@@ -349,7 +398,14 @@ export function FloralChoreography({
                 loading="eager"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain object-center drop-shadow-[0_12px_22px_rgba(140,72,90,0.18)]"
+                style={{ animationDelay: `${(idx % 7) * -0.95}s` }}
+                className={`w-full h-full object-contain object-center drop-shadow-[0_12px_22px_rgba(140,72,90,0.18)] ${
+                  idx % 3 === 0
+                    ? 'animate-blossom-breeze-a'
+                    : idx % 3 === 1
+                    ? 'animate-blossom-breeze-b'
+                    : 'animate-blossom-breeze-c'
+                }`}
               />
             </div>
           ))}

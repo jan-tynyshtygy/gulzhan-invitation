@@ -65,75 +65,75 @@
   color: transparent;
 }
 
-/* Realistic multi-fold 3D ivory satin curtain fabric — symmetrical sculpted pleats */
+/* Realistic multi-fold 3D pale blush-pink almost-ivory glossy satin curtain fabric */
 .satin-curtain-left {
-  background-color: #efe2cf;
+  background-color: #f6e7eb;
   background-image: linear-gradient(
     90deg,
-    #d0b695 0%,
-    #f6efe3 8%,
-    #fffdf9 14%,
-    #d7be9e 23%,
-    #f8f1e6 31%,
-    #fffef9 38%,
-    #ceb28f 48%,
-    #f6efe4 56%,
-    #fffdf9 64%,
-    #d5bc9c 74%,
-    #f5ede1 82%,
-    #fffdfa 90%,
-    #c8ac89 97%,
-    #b69671 100%
+    #e5cfd5 0%,
+    #f9eef1 8%,
+    #fffcfd 14%,
+    #ebd7dc 23%,
+    #fbf1f4 31%,
+    #fffdfe 38%,
+    #e3ccd2 48%,
+    #faeff2 56%,
+    #fffcfd 64%,
+    #ead6db 74%,
+    #f9edf0 82%,
+    #fffdfd 90%,
+    #e1c9d0 97%,
+    #d5bac2 100%
   );
   box-shadow:
-    inset -24px 0 48px rgba(92, 24, 38, 0.14),
-    inset 16px 0 38px rgba(255, 253, 249, 0.55),
-    10px 0 36px rgba(59, 42, 34, 0.2);
+    inset -24px 0 48px rgba(138, 86, 102, 0.12),
+    inset 16px 0 38px rgba(255, 252, 253, 0.65),
+    10px 0 36px rgba(92, 58, 68, 0.16);
 }
 
 .satin-curtain-right {
-  background-color: #efe2cf;
+  background-color: #f6e7eb;
   background-image: linear-gradient(
     270deg,
-    #d0b695 0%,
-    #f6efe3 8%,
-    #fffdf9 14%,
-    #d7be9e 23%,
-    #f8f1e6 31%,
-    #fffef9 38%,
-    #ceb28f 48%,
-    #f6efe4 56%,
-    #fffdf9 64%,
-    #d5bc9c 74%,
-    #f5ede1 82%,
-    #fffdfa 90%,
-    #c8ac89 97%,
-    #b69671 100%
+    #e5cfd5 0%,
+    #f9eef1 8%,
+    #fffcfd 14%,
+    #ebd7dc 23%,
+    #fbf1f4 31%,
+    #fffdfe 38%,
+    #e3ccd2 48%,
+    #faeff2 56%,
+    #fffcfd 64%,
+    #ead6db 74%,
+    #f9edf0 82%,
+    #fffdfd 90%,
+    #e1c9d0 97%,
+    #d5bac2 100%
   );
   box-shadow:
-    inset 24px 0 48px rgba(92, 24, 38, 0.14),
-    inset -16px 0 38px rgba(255, 253, 249, 0.55),
-    -10px 0 36px rgba(59, 42, 34, 0.2);
+    inset 24px 0 48px rgba(138, 86, 102, 0.12),
+    inset -16px 0 38px rgba(255, 252, 253, 0.65),
+    -10px 0 36px rgba(92, 58, 68, 0.16);
 }
 
-/* Soft sheer secondary drape layer behind primary satin curtains */
+/* Soft pale blush-ivory sheer secondary silk lining behind primary satin curtains */
 .satin-sheer-left {
   background: linear-gradient(
     90deg,
-    rgba(246, 239, 228, 0.92) 0%,
-    rgba(255, 253, 249, 0.85) 35%,
-    rgba(229, 212, 190, 0.72) 68%,
-    rgba(255, 253, 249, 0.35) 100%
+    rgba(250, 238, 241, 0.94) 0%,
+    rgba(255, 251, 252, 0.88) 35%,
+    rgba(241, 222, 228, 0.72) 68%,
+    rgba(255, 251, 252, 0.35) 100%
   );
 }
 
 .satin-sheer-right {
   background: linear-gradient(
     270deg,
-    rgba(246, 239, 228, 0.92) 0%,
-    rgba(255, 253, 249, 0.85) 35%,
-    rgba(229, 212, 190, 0.72) 68%,
-    rgba(255, 253, 249, 0.35) 100%
+    rgba(250, 238, 241, 0.94) 0%,
+    rgba(255, 251, 252, 0.88) 35%,
+    rgba(241, 222, 228, 0.72) 68%,
+    rgba(255, 251, 252, 0.35) 100%
   );
 }
 
@@ -146,6 +146,229 @@
   50% {
     transform: translate3d(6px, -10px, 0) rotate(12deg);
   }
+}
+
+/* Continuous gentle breeze sway for revealed blossoms (child img only — never conflicts with GSAP parent) */
+@keyframes blossomBreezeA {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(3px, -4px, 0) rotate(2.4deg);
+  }
+  66% {
+    transform: translate3d(-2.5px, 3px, 0) rotate(-1.8deg);
+  }
+}
+
+@keyframes blossomBreezeB {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  40% {
+    transform: translate3d(-3.5px, -3px, 0) rotate(-2.6deg);
+  }
+  75% {
+    transform: translate3d(2.5px, 4px, 0) rotate(2deg);
+  }
+}
+
+@keyframes blossomBreezeC {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  35% {
+    transform: translate3d(2px, 3.5px, 0) rotate(1.8deg);
+  }
+  70% {
+    transform: translate3d(-3px, -4px, 0) rotate(-2.2deg);
+  }
+}
+
+.animate-blossom-breeze-a {
+  animation: blossomBreezeA 6.4s ease-in-out infinite;
+}
+
+.animate-blossom-breeze-b {
+  animation: blossomBreezeB 7.8s ease-in-out infinite;
+}
+
+.animate-blossom-breeze-c {
+  animation: blossomBreezeC 8.9s ease-in-out infinite;
+}
+
+/* Smooth outward curved breeze trajectories for opening flowers & petals (continuous, never freezing) */
+@keyframes petalCurveLeftA {
+  0% {
+    transform: translate3d(0, 12px, 0) rotate(0deg) scale(0.72);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-max-opacity, 0.82);
+  }
+  36% {
+    transform: translate3d(-14vw, -26px, 0) rotate(-18deg) scale(0.98);
+    opacity: var(--petal-max-opacity, 0.82);
+  }
+  68% {
+    transform: translate3d(-31vw, 18px, 0) rotate(14deg) scale(1.04);
+    opacity: calc(var(--petal-max-opacity, 0.82) * 0.85);
+  }
+  88% {
+    transform: translate3d(-44vw, -10px, 0) rotate(-22deg) scale(0.92);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(-52vw, 14px, 0) rotate(-32deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes petalCurveLeftB {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(8deg) scale(0.68);
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--petal-max-opacity, 0.8);
+  }
+  42% {
+    transform: translate3d(-18vw, 24px, 0) rotate(26deg) scale(1);
+    opacity: var(--petal-max-opacity, 0.8);
+  }
+  74% {
+    transform: translate3d(-36vw, -22px, 0) rotate(-12deg) scale(0.96);
+    opacity: calc(var(--petal-max-opacity, 0.8) * 0.78);
+  }
+  100% {
+    transform: translate3d(-50vw, -44px, 0) rotate(18deg) scale(0.78);
+    opacity: 0;
+  }
+}
+
+@keyframes petalCurveLeftC {
+  0% {
+    transform: translate3d(0, -8px, 0) rotate(-10deg) scale(0.74);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--petal-max-opacity, 0.78);
+  }
+  48% {
+    transform: translate3d(-22vw, -34px, 0) rotate(-28deg) scale(1.06);
+    opacity: var(--petal-max-opacity, 0.78);
+  }
+  80% {
+    transform: translate3d(-40vw, 12px, 0) rotate(10deg) scale(0.92);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(-52vw, 34px, 0) rotate(24deg) scale(0.76);
+    opacity: 0;
+  }
+}
+
+@keyframes petalCurveRightA {
+  0% {
+    transform: translate3d(0, 12px, 0) rotate(0deg) scale(0.72);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-max-opacity, 0.82);
+  }
+  36% {
+    transform: translate3d(14vw, -28px, 0) rotate(18deg) scale(0.98);
+    opacity: var(--petal-max-opacity, 0.82);
+  }
+  68% {
+    transform: translate3d(31vw, 16px, 0) rotate(-14deg) scale(1.04);
+    opacity: calc(var(--petal-max-opacity, 0.82) * 0.85);
+  }
+  88% {
+    transform: translate3d(44vw, -12px, 0) rotate(22deg) scale(0.92);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(52vw, 14px, 0) rotate(32deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes petalCurveRightB {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-8deg) scale(0.68);
+    opacity: 0;
+  }
+  14% {
+    opacity: var(--petal-max-opacity, 0.8);
+  }
+  42% {
+    transform: translate3d(18vw, 22px, 0) rotate(-26deg) scale(1);
+    opacity: var(--petal-max-opacity, 0.8);
+  }
+  74% {
+    transform: translate3d(36vw, -24px, 0) rotate(12deg) scale(0.96);
+    opacity: calc(var(--petal-max-opacity, 0.8) * 0.78);
+  }
+  100% {
+    transform: translate3d(50vw, -46px, 0) rotate(-18deg) scale(0.78);
+    opacity: 0;
+  }
+}
+
+@keyframes petalCurveRightC {
+  0% {
+    transform: translate3d(0, -8px, 0) rotate(10deg) scale(0.74);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--petal-max-opacity, 0.78);
+  }
+  48% {
+    transform: translate3d(22vw, -32px, 0) rotate(28deg) scale(1.06);
+    opacity: var(--petal-max-opacity, 0.78);
+  }
+  80% {
+    transform: translate3d(40vw, 14px, 0) rotate(-10deg) scale(0.92);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(52vw, 32px, 0) rotate(-24deg) scale(0.76);
+    opacity: 0;
+  }
+}
+
+.petal-curve-left-a {
+  opacity: 0;
+  animation: petalCurveLeftA 10s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+.petal-curve-left-b {
+  opacity: 0;
+  animation: petalCurveLeftB 10s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+.petal-curve-left-c {
+  opacity: 0;
+  animation: petalCurveLeftC 10s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+.petal-curve-right-a {
+  opacity: 0;
+  animation: petalCurveRightA 10s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+.petal-curve-right-b {
+  opacity: 0;
+  animation: petalCurveRightB 10s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+.petal-curve-right-c {
+  opacity: 0;
+  animation: petalCurveRightC 10s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
 }
 
 @keyframes sparklePulse {
@@ -244,6 +467,15 @@
   .animate-petal-gentle,
   .animate-sparkle,
   .animate-tassel-sway,
+  .animate-blossom-breeze-a,
+  .animate-blossom-breeze-b,
+  .animate-blossom-breeze-c,
+  .petal-curve-left-a,
+  .petal-curve-left-b,
+  .petal-curve-left-c,
+  .petal-curve-right-a,
+  .petal-curve-right-b,
+  .petal-curve-right-c,
   .hb-wing-near,
   .hb-wing-far {
     animation: none !important;

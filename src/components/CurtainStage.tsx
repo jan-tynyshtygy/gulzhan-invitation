@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ASSETS, IMAGE_DIMENSIONS, INVITATION_COPY } from '../constants/invitation';
+import { OpeningPetalBreeze } from './OpeningPetalBreeze';
 
 export type CurtainState = 'closed' | 'opening' | 'open';
 export type CurtainPhase = 'closed' | 'parting' | 'open';
@@ -11,17 +12,22 @@ interface CurtainStageProps {
   children: React.ReactNode;
 }
 
+/* Very light pale blush-pink, almost ivory glossy satin folds with silky highlights */
 const LEFT_SILK_BACKDROP =
-  'linear-gradient(90deg, #cfb594 0%, #f5ece0 12%, #fffcf6 24%, #d9c0a1 38%, #f7efe4 52%, #fffdf8 66%, #d5bb9b 82%, #f4eadc 94%, #e8d6be 100%)';
+  'linear-gradient(90deg, #e5d1d6 0%, #f9eef1 12%, #fffcfd 24%, #ecd9de 38%, #fbf2f4 52%, #fffdfe 66%, #e7d4d9 82%, #f9edf0 94%, #f2e2e6 100%)';
 
 const RIGHT_SILK_BACKDROP =
-  'linear-gradient(270deg, #cfb594 0%, #f5ece0 12%, #fffcf6 24%, #d9c0a1 38%, #f7efe4 52%, #fffdf8 66%, #d5bb9b 82%, #f4eadc 94%, #e8d6be 100%)';
+  'linear-gradient(270deg, #e5d1d6 0%, #f9eef1 12%, #fffcfd 24%, #ecd9de 38%, #fbf2f4 52%, #fffdfe 66%, #e7d4d9 82%, #f9edf0 94%, #f2e2e6 100%)';
+
+/* Pale blush-ivory glossy silk filter preserving realistic folds and silky reflections */
+const BLUSH_SATIN_PHOTO_FILTER =
+  'saturate(0.84) hue-rotate(-24deg) brightness(1.06) contrast(0.97)';
 
 /**
- * Full-viewport photorealistic silk curtain stage using the exact attached text-free
- * ivory silk curtain photograph (850x1850) split into two independent left & right panels.
- * Displays the closed curtain with centered gold serif title, then parts both panels smoothly off-screen
- * while revealing Gulzhan's frameless 40th birthday portrait with synchronized 3D depth zoom.
+ * Full-viewport photorealistic pale blush-pink glossy satin curtain stage split into two
+ * independent left & right panels. Displays the closed curtain with unified antique-gold serif
+ * title, then parts both panels smoothly in opposite directions while unleashing a gentle
+ * outward-scattering breeze of blush petals & blossoms around Gulzhan's 40th birthday portrait.
  */
 export function CurtainStage({
   initialMode,
@@ -257,6 +263,9 @@ export function CurtainStage({
         </div>
       </div>
 
+      {/* Continuous curved outward-scattering blush petals & mini blossoms active once curtains open */}
+      <OpeningPetalBreeze isActive={curtainState !== 'closed'} />
+
       {/* Physical Independent Left & Right Photorealistic Curtain Panels (Text-Free Attached Photo) */}
       <div
         ref={curtainLayerRef}
@@ -277,19 +286,19 @@ export function CurtainStage({
           className={`satin-sheer-right absolute top-0 bottom-0 right-0 w-[51%] ${panelWillChange}`}
         />
 
-        {/* Left Independent Photorealistic Silk Curtain Half */}
+        {/* Left Independent Pale Blush-Pink Glossy Satin Curtain Half */}
         <div
           ref={leftPanelRef}
           data-testid="curtain-left"
           style={{
             transformOrigin: 'left top',
-            backgroundColor: '#f3e7d5',
+            backgroundColor: '#f7eaee',
             backgroundImage: LEFT_SILK_BACKDROP,
-            boxShadow: '12px 0 38px rgba(68, 43, 28, 0.22)',
+            boxShadow: '12px 0 38px rgba(108, 66, 78, 0.18)',
           }}
           className={`absolute top-0 bottom-0 left-0 w-1/2 overflow-hidden ${panelWillChange}`}
         >
-          {/* Mobile: exact full-bleed left 50% of the attached 850x1850 text-free curtain photo */}
+          {/* Mobile: full-bleed left 50% of photorealistic satin curtain graded to pale blush-ivory */}
           <img
             src={ASSETS.curtainPhoto}
             alt=""
@@ -297,12 +306,13 @@ export function CurtainStage({
             height={IMAGE_DIMENSIONS.curtainPhoto.height}
             data-testid="curtain-photo-left-img"
             referrerPolicy="no-referrer"
+            style={{ filter: BLUSH_SATIN_PHOTO_FILTER }}
             className="md:hidden absolute top-0 left-0 w-[200%] max-w-none h-full object-cover object-top select-none"
             loading="eager"
             decoding="async"
             fetchPriority="high"
           />
-          {/* Desktop: aspect-preserved left half flush with exact center seam, seamlessly feathered into silk */}
+          {/* Desktop: aspect-preserved left half flush with exact center seam, feathered into pale blush satin */}
           <div className="hidden md:block absolute top-0 right-0 h-full aspect-[425/1850] overflow-hidden">
             <img
               src={ASSETS.curtainPhoto}
@@ -310,6 +320,7 @@ export function CurtainStage({
               width={IMAGE_DIMENSIONS.curtainPhoto.width}
               height={IMAGE_DIMENSIONS.curtainPhoto.height}
               referrerPolicy="no-referrer"
+              style={{ filter: BLUSH_SATIN_PHOTO_FILTER }}
               className="absolute top-0 left-0 w-[200%] max-w-none h-full object-cover object-top select-none"
               loading="eager"
               decoding="async"
@@ -319,33 +330,52 @@ export function CurtainStage({
               className="absolute inset-y-0 left-0 w-16"
               style={{
                 background:
-                  'linear-gradient(90deg, rgba(244, 234, 220, 0.94) 0%, rgba(244, 234, 220, 0) 100%)',
+                  'linear-gradient(90deg, rgba(249, 237, 240, 0.95) 0%, rgba(249, 237, 240, 0) 100%)',
               }}
             />
           </div>
+          {/* Delicate pale blush-pink glossy satin sheen & silky reflection veil */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(255, 230, 238, 0.28) 0%, rgba(255, 250, 252, 0.34) 30%, rgba(248, 218, 228, 0.22) 64%, rgba(255, 246, 249, 0.3) 100%)',
+              mixBlendMode: 'soft-light',
+            }}
+          />
+          {/* Soft blush-ivory silk specular highlight along folds */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(255, 245, 248, 0.12) 0%, rgba(255, 234, 241, 0.18) 52%, rgba(252, 236, 241, 0.22) 100%)',
+            }}
+          />
           {/* Soft shadow depth along parting edge */}
           <div
             className="absolute inset-y-0 right-0 w-6"
             style={{
               background:
-                'linear-gradient(270deg, rgba(84, 52, 32, 0.14) 0%, transparent 100%)',
+                'linear-gradient(270deg, rgba(120, 74, 88, 0.14) 0%, transparent 100%)',
             }}
           />
         </div>
 
-        {/* Right Independent Photorealistic Silk Curtain Half */}
+        {/* Right Independent Pale Blush-Pink Glossy Satin Curtain Half */}
         <div
           ref={rightPanelRef}
           data-testid="curtain-right"
           style={{
             transformOrigin: 'right top',
-            backgroundColor: '#f3e7d5',
+            backgroundColor: '#f7eaee',
             backgroundImage: RIGHT_SILK_BACKDROP,
-            boxShadow: '-12px 0 38px rgba(68, 43, 28, 0.22)',
+            boxShadow: '-12px 0 38px rgba(108, 66, 78, 0.18)',
           }}
           className={`absolute top-0 bottom-0 right-0 w-1/2 overflow-hidden ${panelWillChange}`}
         >
-          {/* Mobile: exact full-bleed right 50% of the attached 850x1850 text-free curtain photo */}
+          {/* Mobile: full-bleed right 50% of photorealistic satin curtain graded to pale blush-ivory */}
           <img
             src={ASSETS.curtainPhoto}
             alt=""
@@ -353,12 +383,13 @@ export function CurtainStage({
             height={IMAGE_DIMENSIONS.curtainPhoto.height}
             data-testid="curtain-photo-right-img"
             referrerPolicy="no-referrer"
+            style={{ filter: BLUSH_SATIN_PHOTO_FILTER }}
             className="md:hidden absolute top-0 right-0 w-[200%] max-w-none h-full object-cover object-top select-none"
             loading="eager"
             decoding="async"
             fetchPriority="high"
           />
-          {/* Desktop: aspect-preserved right half flush with exact center seam, seamlessly feathered into silk */}
+          {/* Desktop: aspect-preserved right half flush with exact center seam, feathered into pale blush satin */}
           <div className="hidden md:block absolute top-0 left-0 h-full aspect-[425/1850] overflow-hidden">
             <img
               src={ASSETS.curtainPhoto}
@@ -366,6 +397,7 @@ export function CurtainStage({
               width={IMAGE_DIMENSIONS.curtainPhoto.width}
               height={IMAGE_DIMENSIONS.curtainPhoto.height}
               referrerPolicy="no-referrer"
+              style={{ filter: BLUSH_SATIN_PHOTO_FILTER }}
               className="absolute top-0 right-0 w-[200%] max-w-none h-full object-cover object-top select-none"
               loading="eager"
               decoding="async"
@@ -375,20 +407,39 @@ export function CurtainStage({
               className="absolute inset-y-0 right-0 w-16"
               style={{
                 background:
-                  'linear-gradient(270deg, rgba(244, 234, 220, 0.94) 0%, rgba(244, 234, 220, 0) 100%)',
+                  'linear-gradient(270deg, rgba(249, 237, 240, 0.95) 0%, rgba(249, 237, 240, 0) 100%)',
               }}
             />
           </div>
+          {/* Delicate pale blush-pink glossy satin sheen & silky reflection veil */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(270deg, rgba(255, 230, 238, 0.28) 0%, rgba(255, 250, 252, 0.34) 30%, rgba(248, 218, 228, 0.22) 64%, rgba(255, 246, 249, 0.3) 100%)',
+              mixBlendMode: 'soft-light',
+            }}
+          />
+          {/* Soft blush-ivory silk specular highlight along folds */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(255, 245, 248, 0.12) 0%, rgba(255, 234, 241, 0.18) 52%, rgba(252, 236, 241, 0.22) 100%)',
+            }}
+          />
           <div
             className="absolute inset-y-0 left-0 w-6"
             style={{
               background:
-                'linear-gradient(90deg, rgba(84, 52, 32, 0.14) 0%, transparent 100%)',
+                'linear-gradient(90deg, rgba(120, 74, 88, 0.14) 0%, transparent 100%)',
             }}
           />
         </div>
 
-        {/* Centered Luxury Gold Serif Title strictly on the closed curtain surface; fades to opacity 0 as curtains part */}
+        {/* Centered Unified Antique-Gold Serif Title strictly on the closed curtain surface; fades to opacity 0 as curtains part */}
         {curtainState !== 'open' && (
           <div
             ref={curtainTitleRef}
@@ -396,36 +447,34 @@ export function CurtainStage({
             className={`pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-5 sm:px-10 pt-[12svh] sm:pt-[14svh] ${panelWillChange}`}
           >
             <div className="relative text-center max-w-[92vw] sm:max-w-[780px] px-4 py-5 sm:px-10 sm:py-7">
-              {/* Seamless unclipped sunlit silk glow (zero oval/pill outline) so gold foil floats naturally on silk */}
+              {/* Seamless unclipped pearl-blush silk glow so antique gold foil floats naturally on satin */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-x-16 -inset-y-12 -z-10"
                 style={{
                   background:
-                    'radial-gradient(ellipse 52% 48% at 50% 50%, rgba(255, 250, 241, 0.72) 0%, rgba(250, 240, 224, 0.34) 42%, rgba(250, 240, 224, 0) 74%)',
+                    'radial-gradient(ellipse 56% 52% at 50% 50%, rgba(255, 250, 251, 0.78) 0%, rgba(252, 238, 242, 0.38) 44%, rgba(252, 238, 242, 0) 76%)',
                 }}
               />
               {/* Delicate symmetrical gold top accent rule */}
               <div
                 aria-hidden="true"
-                className="mx-auto mb-4 sm:mb-5 h-[1px] w-28 sm:w-44"
+                className="mx-auto mb-5 sm:mb-6 h-[1px] w-28 sm:w-44"
                 style={{
                   background:
                     'linear-gradient(90deg, transparent 0%, #B88B44 35%, #E3C17F 50%, #B88B44 65%, transparent 100%)',
                 }}
               />
-              <h1 className="font-serif uppercase lining-nums text-center select-none">
-                <span className="block text-[clamp(38px,11vw,52px)] sm:text-[66px] leading-[1.06] font-bold tracking-[0.14em] text-hero-champagne-title drop-shadow-[0_2px_12px_rgba(255,250,240,0.96)] drop-shadow-[0_1px_2px_rgba(74,45,16,0.32)]">
-                  {INVITATION_COPY.curtainTitleLine1}
-                </span>
-                <span className="block mt-3 sm:mt-4 text-[clamp(20px,5.6vw,27px)] sm:text-[40px] leading-[1.22] font-semibold tracking-[0.08em] sm:tracking-[0.1em] text-hero-champagne-title drop-shadow-[0_2px_12px_rgba(255,250,240,0.96)] drop-shadow-[0_1px_2px_rgba(74,45,16,0.3)]">
-                  {INVITATION_COPY.curtainTitleLine2}
-                </span>
+              <h1
+                className="font-serif uppercase lining-nums text-center select-none text-[clamp(30px,8vw,40px)] sm:text-[50px] md:text-[56px] leading-[1.24] font-semibold tracking-[0.07em] sm:tracking-[0.09em] text-hero-champagne-title drop-shadow-[0_2px_12px_rgba(255,250,251,0.96)] drop-shadow-[0_1px_2px_rgba(74,45,16,0.3)]"
+                style={{ textWrap: 'balance', fontFeatureSettings: '"lnum" 1' }}
+              >
+                {INVITATION_COPY.mainTitle}
               </h1>
               {/* Delicate symmetrical gold bottom accent rule */}
               <div
                 aria-hidden="true"
-                className="mx-auto mt-4 sm:mt-5 h-[1px] w-28 sm:w-44"
+                className="mx-auto mt-5 sm:mt-6 h-[1px] w-28 sm:w-44"
                 style={{
                   background:
                     'linear-gradient(90deg, transparent 0%, #B88B44 35%, #E3C17F 50%, #B88B44 65%, transparent 100%)',

@@ -41,6 +41,7 @@ export const EVENT_INFO = {
 } as const;
 
 export const INVITATION_COPY = {
+  mainTitle: 'ГҮЛЖАННЫҢ 40 ЖАС МЕРЕЙЛІ БЕЛЕСІ',
   curtainTitleLine1: 'ГҮЛЖАН',
   curtainTitleLine2: '40 ЖАС МЕРЕЙТОЙЫ',
   heroHeadingLine1: 'ГҮЛЖАННЫҢ 40 ЖАС',

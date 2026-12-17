@@ -44,15 +44,13 @@ export function HeroPortrait({ clusterAnchorRef }: HeroPortraitProps) {
       },
     });
 
-    // Smooth metallic dark champagne-gold headline unveil as the dense lower-hero floral garden bursts open
+    // Gentle upward settle on early scroll while keeping headline 100% legible immediately on reveal
     const headlineTween = headlineEl
       ? gsap.fromTo(
           headlineEl,
-          { scale: 0.95, y: 10, opacity: 0.14 },
+          { y: 6 },
           {
-            scale: 1,
             y: 0,
-            opacity: 1,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: containerEl,
@@ -156,26 +154,25 @@ export function HeroPortrait({ clusterAnchorRef }: HeroPortraitProps) {
           aria-hidden="true"
         />
 
-        {/* LARGE UPPERCASE Warm Dark Champagne-Gold Editorial Headline — layered UNDER the floral field
-            (z-10 vs floral layer z-25), unveiled in sharp luxury contrast as flowers burst outward */}
-        <header className="absolute inset-x-0 bottom-[11.5%] sm:bottom-[11%] z-10 px-3 sm:px-8 text-center">
-          <div className="relative inline-block px-4 py-2 sm:px-8 sm:py-3">
-            {/* Soft warm ivory-pearl halo behind letters so title never blends into background */}
+        {/* Unified Uppercase Antique Champagne-Gold Editorial Headline — all words and 40 at identical cap-height lining prominence */}
+        <header className="absolute inset-x-0 bottom-[10.5%] sm:bottom-[10%] z-[26] px-4 sm:px-8 text-center">
+          <div className="relative inline-block max-w-[92vw] sm:max-w-[780px] px-5 py-3 sm:px-9 sm:py-4">
+            {/* Soft warm pearl-ivory halo behind letters so antique gold foil reads effortlessly */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-5 -inset-y-2 -z-10 rounded-full"
+              className="pointer-events-none absolute -inset-x-6 -inset-y-3 -z-10 rounded-full"
               style={{
                 background:
-                  'radial-gradient(ellipse 88% 82% at 50% 50%, rgba(255, 253, 249, 0.96) 0%, rgba(251, 246, 236, 0.8) 58%, rgba(251, 247, 240, 0) 100%)',
+                  'radial-gradient(ellipse 88% 82% at 50% 50%, rgba(255, 253, 250, 0.96) 0%, rgba(252, 245, 240, 0.84) 56%, rgba(251, 247, 240, 0) 100%)',
               }}
             />
             <h2
               ref={headlineRef}
               data-testid="hero-main-title"
-              className="font-serif uppercase text-[clamp(22px,6vw,26px)] sm:text-[48px] leading-[1.24] font-bold tracking-[0.02em] sm:tracking-[0.035em] text-hero-champagne-title mx-auto drop-shadow-[0_2px_10px_rgba(255,253,249,0.98)] drop-shadow-[0_1px_2px_rgba(74,45,16,0.28)]"
+              className="font-serif uppercase lining-nums text-center text-[clamp(27px,7.2vw,34px)] sm:text-[46px] md:text-[52px] leading-[1.24] font-semibold tracking-[0.06em] sm:tracking-[0.08em] text-hero-champagne-title mx-auto drop-shadow-[0_2px_10px_rgba(255,253,249,0.98)] drop-shadow-[0_1px_2px_rgba(74,45,16,0.28)]"
+              style={{ textWrap: 'balance', fontFeatureSettings: '"lnum" 1' }}
             >
-              <span className="block whitespace-nowrap">{INVITATION_COPY.heroHeadingLine1}</span>
-              <span className="block whitespace-nowrap mt-1.5">{INVITATION_COPY.heroHeadingLine2}</span>
+              {INVITATION_COPY.mainTitle}
             </h2>
           </div>
         </header>
