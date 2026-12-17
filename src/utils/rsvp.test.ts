@@ -11,7 +11,7 @@ import {
 test('buildWhatsAppRsvpUrl formats official wa.me URL with phone number and exact Kazakh attending message', () => {
   const url = buildWhatsAppRsvpUrl('attending', '+7 (701) 555-12-34');
   const expectedMsg =
-    'Сәлеметсіздер ме! Талғат пен Гүлжанның қос қуанышына қуана қатысатынымды растаймын. Шақырғандарыңызға рақмет!';
+    'Сәлеметсіз бе! Гүлжанның 40 жас мерейтойына қуана қатысатынымды растаймын. Шақырғаныңызға рақмет!';
 
   assert.equal(getWhatsAppRsvpMessage('attending'), expectedMsg);
   assert.equal(url, `https://wa.me/77015551234?text=${encodeURIComponent(expectedMsg)}`);
@@ -20,7 +20,7 @@ test('buildWhatsAppRsvpUrl formats official wa.me URL with phone number and exac
 test('buildWhatsAppRsvpUrl formats official wa.me URL with phone number and exact Kazakh declining message', () => {
   const url = buildWhatsAppRsvpUrl('declining', '77071234567');
   const expectedMsg =
-    'Сәлеметсіздер ме! Өкінішке қарай, Талғат пен Гүлжанның қуанышына қатыса алмаймын. Қуаныштарыңыз құтты болсын!';
+    'Сәлеметсіз бе! Өкінішке қарай, Гүлжанның 40 жас мерейтойына қатыса алмаймын. Мерейтойыңыз құтты болсын!';
 
   assert.equal(getWhatsAppRsvpMessage('declining'), expectedMsg);
   assert.equal(url, `https://wa.me/77071234567?text=${encodeURIComponent(expectedMsg)}`);

@@ -183,10 +183,69 @@
   animation: tasselSway 5.5s ease-in-out infinite;
 }
 
+/* Rapid, realistic hummingbird figure-8 wingbeat animations (wings only; body stays upright) */
+@keyframes hbWingNearFlap {
+  0% {
+    transform: rotate(0deg) scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+  25% {
+    transform: rotate(-30deg) scaleY(0.76) scaleX(0.96);
+    opacity: 0.9;
+  }
+  50% {
+    transform: rotate(44deg) scaleY(0.42) scaleX(0.9);
+    opacity: 0.82;
+  }
+  75% {
+    transform: rotate(16deg) scaleY(0.84) scaleX(0.97);
+    opacity: 0.92;
+  }
+  100% {
+    transform: rotate(0deg) scaleY(1) scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hbWingFarFlap {
+  0% {
+    transform: rotate(-6deg) scaleY(0.94) scaleX(0.96);
+    opacity: 0.96;
+  }
+  28% {
+    transform: rotate(34deg) scaleY(0.52) scaleX(0.9);
+    opacity: 0.82;
+  }
+  56% {
+    transform: rotate(-26deg) scaleY(0.82) scaleX(0.96);
+    opacity: 0.9;
+  }
+  82% {
+    transform: rotate(10deg) scaleY(0.72) scaleX(0.94);
+    opacity: 0.88;
+  }
+  100% {
+    transform: rotate(-6deg) scaleY(0.94) scaleX(0.96);
+    opacity: 0.96;
+  }
+}
+
+.hb-wing-near {
+  transform-origin: 49.8% 40.0%;
+  animation: hbWingNearFlap 94ms cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.hb-wing-far {
+  transform-origin: 45.4% 37.4%;
+  animation: hbWingFarFlap 94ms cubic-bezier(0.45, 0.05, 0.55, 0.95) -22ms infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-petal-gentle,
   .animate-sparkle,
-  .animate-tassel-sway {
+  .animate-tassel-sway,
+  .hb-wing-near,
+  .hb-wing-far {
     animation: none !important;
   }
 }

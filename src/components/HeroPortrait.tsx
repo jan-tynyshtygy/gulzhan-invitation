@@ -11,10 +11,10 @@ interface HeroPortraitProps {
 
 /**
  * Full-Screen Frameless Main Hero revealed behind the parting photorealistic curtains.
- * - Preserves the untouched composite mother-and-daughter portrait (1086x1448) with
- *   subtle scroll-linked cinematic parallax & depth zoom (zero face overlap).
+ * - Preserves Gulzhan's untouched uploaded 40th birthday portrait (803x1186) with
+ *   subtle scroll-linked cinematic parallax & depth zoom (zero face overlap or cropping).
  * - Positions the LARGE ALL-UPPERCASE champagne-gold editorial serif headline cleanly
- *   in the lower hero zone, layered UNDERNEATH the dense multi-layered ivory floral field
+ *   in the lower hero zone, layered UNDERNEATH the delicate blush-pink floral field
  *   so that scrolling swiftly bursts the flowers outward and unveils the gleaming headline
  *   completely before the next section arrives.
  */
@@ -78,27 +78,27 @@ export function HeroPortrait({ clusterAnchorRef }: HeroPortraitProps) {
       data-testid="hero-section-root"
       className="relative w-full min-h-[100svh] flex flex-col justify-start overflow-visible"
     >
-      {/* Seamless warm ambient ivory wash for wide landscape viewports */}
+      {/* Seamless warm ivory, pearl, champagne & soft blush-pink ambient wash */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(ellipse 85% 70% at 50% 38%, #FBF5EA 0%, #F7EFE2 56%, #FBF7F0 100%)',
+            'radial-gradient(ellipse 85% 70% at 50% 38%, #FDF7F4 0%, #F9EFEA 52%, #FBF7F0 100%)',
         }}
       />
 
-      {/* Full-Screen Frameless Composite Portrait — exact 1:1 square aspect ratio (1254x1254) with object-contain object-top
-          so zero pixels, faces, or details are cropped or stretched on mobile or desktop */}
-      <div className="relative w-full h-[94svh] sm:h-[98svh] min-h-[680px] max-h-[960px] flex items-start justify-center overflow-hidden bg-[#FBF7F0]">
+      {/* Full-Screen Frameless Portrait of Gulzhan — exact 803:1186 natural ratio with object-contain object-top
+          so her real facial identity, pearl-embroidered hijab, and natural skin texture remain 100% crisp and uncropped */}
+      <div className="relative w-full h-[96svh] sm:h-[98svh] min-h-[700px] max-h-[960px] flex items-start justify-center overflow-hidden bg-[#FBF7F0]">
         <div
           ref={portraitParallaxRef}
           style={{ transformOrigin: 'center 28%' }}
-          className="relative w-full aspect-square md:w-auto md:h-[74svh] md:max-h-[660px] md:aspect-square shrink-0 bg-[#F7EFE2]"
+          className="relative w-full aspect-[803/1186] md:w-auto md:h-[78svh] md:max-h-[700px] md:aspect-[803/1186] shrink-0 bg-[#F7EFEA]"
         >
           <img
             src={ASSETS.heroCompositePortrait}
-            alt="Анасы мен қызының мерекелік портреті"
+            alt="Гүлжанның 40 жас мерейтойына арналған портреті"
             width={IMAGE_DIMENSIONS.heroCompositePortrait.width}
             height={IMAGE_DIMENSIONS.heroCompositePortrait.height}
             data-testid="hero-composite-portrait"
@@ -109,17 +109,17 @@ export function HeroPortrait({ clusterAnchorRef }: HeroPortraitProps) {
             fetchPriority="high"
           />
 
-          {/* Seamless bottom dissolve anchored to the lower skirt edge so portrait melts into the champagne floral canvas */}
+          {/* Seamless bottom dissolve anchored to the lower gown hem so portrait melts into the champagne-blush canvas */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[18%]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[24%]"
             style={{
               background:
-                'linear-gradient(180deg, rgba(251, 247, 240, 0) 0%, rgba(251, 247, 240, 0.72) 62%, #FBF7F0 100%)',
+                'linear-gradient(180deg, rgba(251, 247, 240, 0) 0%, rgba(251, 245, 242, 0.72) 58%, #FBF7F0 100%)',
             }}
           />
 
-          {/* Soft horizontal ivory feathering on wide desktop viewports */}
+          {/* Soft horizontal ivory-pearl feathering on wide desktop viewports */}
           <div
             aria-hidden="true"
             className="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-24"
@@ -138,22 +138,21 @@ export function HeroPortrait({ clusterAnchorRef }: HeroPortraitProps) {
           />
         </div>
 
-        {/* Smooth champagne-cream lower stage wash safely below both faces */}
+        {/* Smooth champagne-pearl lower stage wash safely below Gulzhan's face */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] sm:h-[40%]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] sm:h-[38%]"
           style={{
             background:
-              'linear-gradient(180deg, rgba(251, 247, 240, 0) 0%, rgba(248, 240, 226, 0.52) 26%, rgba(251, 247, 240, 0.96) 58%, #FBF7F0 100%)',
+              'linear-gradient(180deg, rgba(251, 247, 240, 0) 0%, rgba(249, 239, 235, 0.56) 28%, rgba(251, 247, 240, 0.96) 62%, #FBF7F0 100%)',
           }}
         />
 
-        {/* Anchor positioned safely BELOW mother's & daughter's faces where the
-            abundant multi-layered 3D ivory floral field blankets the entire lower hero area */}
+        {/* Anchor positioned safely BELOW Gulzhan's face where the blush-pink floral field blankets the lower hero */}
         <div
           ref={clusterAnchorRef}
           data-testid="flower-cluster-anchor"
-          className="pointer-events-none absolute inset-x-0 top-[46%] sm:top-[58%] bottom-0"
+          className="pointer-events-none absolute inset-x-0 top-[57%] sm:top-[60%] bottom-0"
           aria-hidden="true"
         />
 

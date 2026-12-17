@@ -428,7 +428,7 @@ export function CurtainTassel({
 }
 
 /**
- * Delicate ivory-pearl floating petal SVG used to enrich the floral choreography.
+ * Delicate blush-pink pearl floating petal SVG used to enrich the floral choreography.
  */
 export function SilkPetal({ className = '' }: { className?: string }) {
   return (
@@ -441,15 +441,15 @@ export function SilkPetal({ className = '' }: { className?: string }) {
     >
       <defs>
         <radialGradient id="silkPetalGrad" cx="35%" cy="35%" r="70%">
-          <stop offset="0%" stopColor="#FFFDF9" />
-          <stop offset="65%" stopColor="#F5EADF" />
-          <stop offset="100%" stopColor="#DFC6A6" stopOpacity="0.85" />
+          <stop offset="0%" stopColor="#FFF8FA" />
+          <stop offset="62%" stopColor="#F7D1DC" />
+          <stop offset="100%" stopColor="#E6A6BA" stopOpacity="0.85" />
         </radialGradient>
       </defs>
       <path
         d="M2 14 C7 2 22 -1 34 8 C28 21 12 24 2 14 Z"
         fill="url(#silkPetalGrad)"
-        stroke="#DFC49D"
+        stroke="#DF9DB3"
         strokeWidth="0.6"
         strokeOpacity="0.6"
       />

@@ -9,7 +9,7 @@ import { EventDetails } from './components/EventDetails';
 import { CountdownTimer } from './components/CountdownTimer';
 import { RsvpSection } from './components/RsvpSection';
 import { FinalSection } from './components/FinalSection';
-import { MusicPlayer } from './components/MusicPlayer';
+import { HummingbirdFlight } from './components/HummingbirdFlight';
 
 export default function App() {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -31,25 +31,28 @@ export default function App() {
       data-app-curtain-state={curtainState}
       className="relative min-h-screen w-full bg-[#FBF7F0] text-[#3B2A22] overflow-x-clip"
     >
-      {/* Subtle full-page warm ivory-to-beige satin ambient backdrop */}
+      {/* Subtle full-page warm ivory-pearl & soft blush satin ambient backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-20"
         style={{
           background:
-            'linear-gradient(180deg, #FBF7F0 0%, #FAF3E8 35%, #FBF7F0 68%, #F4E9D8 100%)',
+            'linear-gradient(180deg, #FBF7F2 0%, #FAF2EE 35%, #FBF7F2 68%, #F5EAE4 100%)',
         }}
       />
 
-      {/* Three-Group Signature Floral System (15-Flower Hero Cluster + Side Flowers + Floating Petals) */}
+      {/* Signature Blush-Pink Floral System (Hero Garden Cluster + Side Blossoms + Floating Petals) */}
       <FloralChoreography
         pageRef={pageRef}
         clusterAnchorRef={clusterAnchorRef}
         isRevealed={curtainState !== 'closed'}
       />
 
+      {/* Single Persistent Animated Hummingbird gliding continuously across every section */}
+      <HummingbirdFlight isVisible={curtainState !== 'closed'} />
+
       <main className="relative w-full">
-        {/* 1 & 2. Closed Curved Curtains -> Physical Parting -> 3D Depth Frameless Composite Hero */}
+        {/* 1 & 2. Closed Curved Curtains -> Physical Parting -> Gulzhan 40th Birthday Portrait Hero */}
         <CurtainStage
           initialMode={initialCurtainMode}
           onStateChange={setCurtainState}
@@ -57,30 +60,26 @@ export default function App() {
           <HeroPortrait clusterAnchorRef={clusterAnchorRef} />
         </CurtainStage>
 
-        {/* 3, 4 & 5. Story Container: Personal Invitation + Little Girl + Main Message
-            linked by a long vertical S-shaped champagne-gold winding path with ONE
-            viewport-centered moving white silk flower */}
+        {/* 3 & 4. Story Container: Personal Invitation & Jubilee Message linked by a vertical
+            S-shaped champagne-gold winding path with ONE viewport-centered moving blossom */}
         <div ref={storyRef} className="relative w-full">
           <WindingFlowerPath storyRef={storyRef} />
           <PersonalInvitation />
           <MainMessage />
         </div>
 
-        {/* 6. Event Information & Gold-Bordered 2GIS Address Card */}
+        {/* 5. Event Information & Gold-Bordered 2GIS Address Card */}
         <EventDetails />
 
-        {/* 7. Live Asia/Almaty Countdown Timer to January 2, 2027 */}
+        {/* 6. Live Asia/Almaty Countdown Timer to January 1, 2027 */}
         <CountdownTimer />
 
-        {/* 8. Interactive Attendance Confirmation (RSVP) */}
+        {/* 7. Interactive Attendance Confirmation (WhatsApp RSVP) */}
         <RsvpSection />
       </main>
 
-      {/* 9. Emotional Final Section */}
+      {/* 8. Emotional Final Section */}
       <FinalSection />
-
-      {/* 10. Real Uploaded MP3 Background Music Circular Champagne-Gold Toggle */}
-      <MusicPlayer />
     </div>
   );
 }

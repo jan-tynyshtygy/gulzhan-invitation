@@ -1,18 +1,18 @@
 export const ASSETS = {
   curtainPhoto: '/assets/aistudio/A3E99AD7-23EB-4B9D-B43E-4418536931A8_0e11e4f9.webp',
   curtainReference: '/assets/aistudio/IMG_4190_fc2b5bdf.webp',
-  heroCompositePortrait: '/assets/aistudio/image_ccc54640.png',
-  motherDaughterPortrait: '/assets/aistudio/86680bc9-47bd-49e8-bfb1-1e38a0f82369_4404b37d.jpeg',
-  littleGirlFullBody: '/assets/aistudio/34A3BEAC-3750-465D-AA3C-FB544F2283F6_7e38ff99.webp',
-  silkFlower: '/assets/aistudio/BC2402F3-5236-4A18-93FF-8E29A40DE1E2_5bfa7b52.webp',
-  backgroundMusicMp3: '/assets/aistudio/__________________-___________62cba219.mp3',
+  heroCompositePortrait: '/assets/aistudio/image_275570bf.png',
+  silkFlower: '/assets/aistudio/pink_flower_cutout.webp',
+  hummingbirdBody: '/assets/aistudio/hummingbird_body.webp',
+  hummingbirdWingNear: '/assets/aistudio/hummingbird_wing_near.webp',
+  hummingbirdWingFar: '/assets/aistudio/hummingbird_wing_far.webp',
 } as const;
 
 export const IMAGE_DIMENSIONS = {
   curtainPhoto: { width: 850, height: 1850 },
-  heroCompositePortrait: { width: 1254, height: 1254 },
-  littleGirlFullBody: { width: 1086, height: 1448 },
+  heroCompositePortrait: { width: 803, height: 1186 },
   silkFlower: { width: 512, height: 512 },
+  hummingbird: { width: 384, height: 576 },
   curtainReference: { width: 720, height: 1280 },
 } as const;
 
@@ -25,7 +25,7 @@ export const EVENT_TIME = '14:00';
 
 /**
  * Single editable WhatsApp configuration variable for direct RSVP confirmations.
- * Replace with the hosts' real WhatsApp phone number including country code (digits only, e.g. '77011234567').
+ * Replace with the host's real WhatsApp phone number including country code (digits only, e.g. '77011234567').
  */
 export const WHATSAPP_NUMBER = '77021552222';
 
@@ -41,26 +41,26 @@ export const EVENT_INFO = {
 } as const;
 
 export const INVITATION_COPY = {
-  curtainTitleLine1: '40 ЖАС',
-  curtainTitleLine2: 'ФАТИМА ТҰСАУКЕСЕРІ',
-  heroHeadingLine1: 'БАЛАПАНЫМНЫҢ ТҰСАУЫ,',
-  heroHeadingLine2: 'АНАСЫНЫҢ ЖАҢА БЕЛЕСІ',
-  personalGreeting: 'Құрметтім!',
+  curtainTitleLine1: 'ГҮЛЖАН',
+  curtainTitleLine2: '40 ЖАС МЕРЕЙТОЙЫ',
+  heroHeadingLine1: 'ГҮЛЖАННЫҢ 40 ЖАС',
+  heroHeadingLine2: 'МЕРЕЙЛІ БЕЛЕСІ',
+  personalGreeting: 'Құрметті қонағым!',
   personalBody:
-    'Сізді өз шаңырағымызда өтетін қос қуанышымыздың куәсі болып, ақ дастарханымыздың қадірлі қонағы болуға шын жүректен шақырамыз.',
+    'Сізді өмірімнің жарқын белесі — 40 жас мерейтойыма арналған салтанатты ақ дастарханымның қадірлі қонағы болуға шын жүректен шақырамын.',
   mainMessageFirst:
-    'Қырық жас — кемелдікке қадам басқан мерейлі белесім мен балапанымның алғашқы қадамы тоғысқан осы ерекше сәтте Сізді ортамыздан көргіміз келеді.',
+    'Қырық жас — кемелдікке қадам басқан, жүрекке шуақ пен береке сыйлаған мерейлі белесім. Осы ерекше кеште Сізді жанымнан көріп, қуанышыммен бөліскім келеді.',
   mainMessageFinal:
-    'Қуанышымызға ортақтасып, ақ тілегіңізді арнауыңызды асыға күтеміз!',
-  countdownStarted: 'Бүгін — біздің қуанышымыз!',
-  rsvpHeading: 'Қуанышымызға келесіз бе?',
-  rsvpSubtitle: 'Қатысуыңызды WhatsApp арқылы растауыңызды сұраймыз.',
+    'Қуанышыма ортақтасып, ақ тілегіңізді арнауыңызды асыға күтемін!',
+  countdownStarted: 'Бүгін — Гүлжанның 40 жас мерейтойы!',
+  rsvpHeading: 'Мерейтойыма келесіз бе?',
+  rsvpSubtitle: 'Қатысуыңызды WhatsApp арқылы растауыңызды сұраймын.',
   rsvpYes: 'Келемін ❤️',
   rsvpNo: 'Келе алмаймын',
   rsvpWhatsappYesMessage:
-    'Сәлеметсіздер ме! Талғат пен Гүлжанның қос қуанышына қуана қатысатынымды растаймын. Шақырғандарыңызға рақмет!',
+    'Сәлеметсіз бе! Гүлжанның 40 жас мерейтойына қуана қатысатынымды растаймын. Шақырғаныңызға рақмет!',
   rsvpWhatsappNoMessage:
-    'Сәлеметсіздер ме! Өкінішке қарай, Талғат пен Гүлжанның қуанышына қатыса алмаймын. Қуаныштарыңыз құтты болсын!',
+    'Сәлеметсіз бе! Өкінішке қарай, Гүлжанның 40 жас мерейтойына қатыса алмаймын. Мерейтойыңыз құтты болсын!',
   finaleLine1: 'Құрметпен,',
   finaleSignature: 'Қуаныш иесі — Гүлжан бауырыңыз!',
 } as const;

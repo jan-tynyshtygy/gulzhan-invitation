@@ -20,8 +20,8 @@ const RIGHT_SILK_BACKDROP =
 /**
  * Full-viewport photorealistic silk curtain stage using the exact attached text-free
  * ivory silk curtain photograph (850x1850) split into two independent left & right panels.
- * Displays the completely text-free closed curtain, then parts both panels smoothly off-screen
- * while revealing the frameless mother-and-daughter portrait with synchronized 3D depth zoom.
+ * Displays the closed curtain with centered gold serif title, then parts both panels smoothly off-screen
+ * while revealing Gulzhan's frameless 40th birthday portrait with synchronized 3D depth zoom.
  */
 export function CurtainStage({
   initialMode,
@@ -184,7 +184,7 @@ export function CurtainStage({
       'curtainsPart+=0.12'
     );
 
-    // Synchronized 3D cinematic depth push-in on the mother-and-daughter portrait behind curtains
+    // Synchronized 3D cinematic depth push-in on Gulzhan's portrait behind curtains
     tl.to(
       heroDepthRef.current,
       {

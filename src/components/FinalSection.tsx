@@ -16,8 +16,8 @@ const GOLD_PARTICLES = [
 /**
  * Emotional Final Composition closing the invitation with:
  * - Exact sign-off: "Құрметпен, Қуаныш иесі — Гүлжан бауырыңыз!"
- * - Complete uncropped white silk flowers, floating petals, champagne-gold particles,
- *   Kazakh ornament crest, and warm sunlit lighting echoing the reference artwork.
+ * - Complete uncropped blush-pink silk flowers, floating petals, champagne-gold particles,
+ *   Kazakh ornament crest, and warm pearl-blush sunlit lighting.
  */
 export function FinalSection() {
   return (
@@ -25,13 +25,13 @@ export function FinalSection() {
       aria-label="Қорытынды бөлім"
       className="relative z-20 w-full overflow-x-clip px-6 sm:px-10 pt-14 pb-24 sm:pt-20 sm:pb-28"
     >
-      {/* Warm cinematic golden lighting echoing IMG_4190_fc2b5bdf.jpeg */}
+      {/* Warm sunlit pearl-blush & champagne lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(ellipse 85% 75% at 50% 62%, rgba(255, 250, 240, 0.96) 0%, rgba(238, 222, 198, 0.55) 58%, rgba(226, 206, 178, 0.28) 100%)',
+            'radial-gradient(ellipse 85% 75% at 50% 62%, rgba(255, 250, 246, 0.96) 0%, rgba(246, 229, 232, 0.48) 56%, rgba(232, 212, 188, 0.28) 100%)',
         }}
       />
 
@@ -105,7 +105,7 @@ export function FinalSection() {
           {INVITATION_COPY.finaleSignature}
         </p>
 
-        {/* Complete, uncropped floral bouquet accent crowning the bottom */}
+        {/* Complete, uncropped blush-pink floral bouquet accent crowning the bottom */}
         <div
           aria-hidden="true"
           className="mt-9 flex items-center justify-center gap-3 sm:gap-5"
@@ -118,7 +118,7 @@ export function FinalSection() {
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-12 h-12 sm:w-14 sm:h-14 object-contain object-center -rotate-18 drop-shadow-[0_6px_12px_rgba(92,58,34,0.14)]"
+            className="w-12 h-12 sm:w-14 sm:h-14 object-contain object-center -rotate-18 drop-shadow-[0_6px_12px_rgba(140,72,90,0.15)]"
           />
           <img
             src={ASSETS.silkFlower}
@@ -128,7 +128,7 @@ export function FinalSection() {
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-16 h-16 sm:w-20 sm:h-20 object-contain object-center drop-shadow-[0_8px_16px_rgba(92,58,34,0.16)]"
+            className="w-16 h-16 sm:w-20 sm:h-20 object-contain object-center drop-shadow-[0_8px_16px_rgba(140,72,90,0.17)]"
           />
           <img
             src={ASSETS.silkFlower}
@@ -138,7 +138,7 @@ export function FinalSection() {
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
-            className="w-12 h-12 sm:w-14 sm:h-14 object-contain object-center rotate-18 drop-shadow-[0_6px_12px_rgba(92,58,34,0.14)]"
+            className="w-12 h-12 sm:w-14 sm:h-14 object-contain object-center rotate-18 drop-shadow-[0_6px_12px_rgba(140,72,90,0.15)]"
           />
         </div>
 

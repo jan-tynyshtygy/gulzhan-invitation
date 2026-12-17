@@ -45,12 +45,12 @@ interface FloralChoreographyProps {
 /**
  * Complete Luxury Couture Floral System:
  * - System A (z-[14], behind central z-20 text):
- *   1) Hero Vertical Side Framing (20 varied-size ivory blossoms framing upper-to-lower left/right hero edges,
- *      keeping iPhone portrait faces 100% clear while richly filling desktop & mobile side margins).
- *   2) Full-Page Vertical Side Framing (36 irregular ivory blossoms distributed along BOTH vertical edges
- *      from PersonalInvitation down to FinalSection — zero empty margins, gently drifting outward on scroll
+ *   1) Hero Vertical Side Framing (20 varied-size blush-pink blossoms framing upper-to-lower left/right hero edges,
+ *      keeping portrait faces 100% clear while gracefully framing desktop & mobile side margins).
+ *   2) Full-Page Vertical Side Framing (36 irregular blush-pink blossoms distributed along BOTH vertical edges
+ *      from PersonalInvitation down to FinalSection — gently drifting outward on scroll
  *      and smoothly reversing on upward scroll).
- *   3) Delicate Floating Silk Petals along both flanks.
+ *   3) Delicate Floating Blush-Pink Silk Petals along both flanks.
  * - System B (z-[25], in front of hero headline z-10, behind closed z-30 curtains):
  *   36-blossom multi-layered lower-hero floral garden that swiftly bursts diagonally outward on early scroll
  *   to fully reveal the uppercase champagne-gold headline before the next section arrives.
@@ -227,7 +227,7 @@ export function FloralChoreography({
         <div
           ref={heroSideLayerRef}
           data-testid="hero-side-flowers-group"
-          className="absolute top-0 left-0 right-0 overflow-visible"
+          className="absolute top-0 left-0 right-0 overflow-visible opacity-[0.88]"
         >
           {HERO_SIDE_FLOWERS.map((spec, idx) => (
             <div
@@ -253,14 +253,14 @@ export function FloralChoreography({
                 loading="eager"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain object-center drop-shadow-[0_10px_20px_rgba(92,58,34,0.18)]"
+                className="w-full h-full object-contain object-center drop-shadow-[0_10px_20px_rgba(140,72,90,0.16)]"
               />
             </div>
           ))}
         </div>
 
         {/* Full-Page Left & Right Vertical Framing Blossoms (36 irregular blooms across all sections) */}
-        <div data-testid="side-flowers-group" className="absolute inset-0 overflow-visible">
+        <div data-testid="side-flowers-group" className="absolute inset-0 overflow-visible opacity-[0.82]">
           {PAGE_SIDE_FLOWERS.map((spec, idx) => (
             <div
               key={spec.id}
@@ -285,7 +285,7 @@ export function FloralChoreography({
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain object-center drop-shadow-[0_8px_18px_rgba(92,58,34,0.16)]"
+                className="w-full h-full object-contain object-center drop-shadow-[0_8px_18px_rgba(140,72,90,0.15)]"
               />
             </div>
           ))}
@@ -349,7 +349,7 @@ export function FloralChoreography({
                 loading="eager"
                 decoding="async"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain object-center drop-shadow-[0_12px_22px_rgba(92,58,34,0.2)]"
+                className="w-full h-full object-contain object-center drop-shadow-[0_12px_22px_rgba(140,72,90,0.18)]"
               />
             </div>
           ))}

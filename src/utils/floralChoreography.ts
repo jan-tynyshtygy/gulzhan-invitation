@@ -159,11 +159,11 @@ export const CLUSTER_FLOWERS: readonly ClusterFlowerSpec[] = [
 ];
 
 /**
- * 20 abundant ivory-white blossoms framing the LEFT & RIGHT vertical sides of the HERO section
+ * 20 abundant blush-pink blossoms framing the LEFT & RIGHT vertical sides of the HERO section
  * (from upper corners down into the lower hero flanks).
  * - Irregular horizontal depths, varied sizes, and organic rotations (never straight vertical rows).
  * - `desktopOnly` flowers fill the wide outer portrait flanks on desktop while staying clear of
- *   the mother's and daughter's faces & headband on narrow 390px iPhone screens!
+ *   Gulzhan's portrait face on narrow 390px mobile screens.
  */
 export const HERO_SIDE_FLOWERS: readonly SideFrameFlowerSpec[] = [
   // LEFT HERO FLANK (upper corner -> mid-portrait desktop flanks -> lower shoulder transition)

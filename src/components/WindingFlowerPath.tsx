@@ -9,9 +9,8 @@ gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
 /**
  * Long vertical S-shaped champagne-gold winding curve in normalized 400x1200 viewBox.
- * Starts softly near «Құрметтім!», sweeps gently right -> left -> right -> left
- * behind the invitation copy and around the full-body little girl portrait, and
- * ends centered near «Қуанышымызға ортақтасып, ақ тілегіңізді арнауыңызды асыға күтеміз!».
+ * Starts softly near «Құрметті жандар!», sweeps gently right -> left -> right -> left
+ * behind the personal invitation copy, and ends centered near the closing blessing.
  */
 const S_WINDING_PATH_D =
   'M 200 18 ' +
@@ -49,14 +48,12 @@ interface WindingFlowerPathProps {
 }
 
 /**
- * Replaces the straight vertical flower line with a long vertical S-shaped
- * champagne-gold winding curve spanning the personal invitation, little girl portrait,
- * and main message.
+ * Long vertical S-shaped champagne-gold winding curve spanning the personal invitation
+ * and main jubilee message.
  *
- * ONE pure white silk flower (no pearls, beads, stems, or extra flowers) glides along
- * the S-curve staying visually centered near the middle of the visitor's screen as
- * content scrolls upward, finishing gently near the final message sentence and
- * reversing smoothly on upward scroll.
+ * ONE blush-pink blossom glides along the S-curve staying visually centered near the
+ * middle of the visitor's screen as content scrolls upward, finishing gently near the
+ * final message sentence and reversing smoothly on upward scroll.
  */
 export function WindingFlowerPath({ storyRef }: WindingFlowerPathProps) {
   const trackWrapperRef = useRef<HTMLDivElement | null>(null);
@@ -173,7 +170,7 @@ export function WindingFlowerPath({ storyRef }: WindingFlowerPathProps) {
         </svg>
       </div>
 
-      {/* ONE pure white silk flower fixed in viewport space, riding the S-curve near screen center */}
+      {/* ONE blush-pink silk flower fixed in viewport space, riding the S-curve near screen center */}
       <div
         ref={flowerRef}
         aria-hidden="true"
@@ -195,7 +192,7 @@ export function WindingFlowerPath({ storyRef }: WindingFlowerPathProps) {
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          className="w-full h-full object-contain object-center drop-shadow-[0_8px_18px_rgba(122,86,52,0.18)]"
+          className="w-full h-full object-contain object-center drop-shadow-[0_8px_18px_rgba(140,72,90,0.18)]"
         />
       </div>
     </>
