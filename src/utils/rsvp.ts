@@ -2,12 +2,13 @@ import { INVITATION_COPY, WHATSAPP_NUMBER } from '../constants/invitation';
 
 export { WHATSAPP_NUMBER };
 
-export type AttendanceChoice = 'attending';
+export type AttendanceChoice = 'attending' | 'declining';
 
 export const RSVP_STORAGE_KEY = 'gulzhan40_rsvp_confirmation_v1';
 
 export interface RsvpConfirmationRecord {
   confirmed: true;
+  choice: AttendanceChoice;
   confirmedAt: string;
   message: string;
 }
@@ -34,10 +35,12 @@ export function isWhatsAppNumberConfigured(rawNumber: string = WHATSAPP_NUMBER):
 }
 
 /**
- * Returns the exact Kazakh pre-filled WhatsApp confirmation message.
+ * Returns the exact Kazakh pre-filled WhatsApp RSVP message for the chosen response.
  */
-export function getWhatsAppRsvpMessage(_choice: AttendanceChoice = 'attending'): string {
-  return INVITATION_COPY.rsvpConfirmationText;
+export function getWhatsAppRsvpMessage(choice: AttendanceChoice = 'attending'): string {
+  return choice === 'declining'
+    ? INVITATION_COPY.rsvpDeclineMessage
+    : INVITATION_COPY.rsvpConfirmationText;
 }
 
 /**
@@ -56,16 +59,18 @@ export function buildWhatsAppRsvpUrl(
 }
 
 /**
- * Persists the guest's attendance confirmation in localStorage (gracefully ignored if unavailable).
+ * Persists the guest's RSVP choice in localStorage (gracefully ignored if unavailable).
  */
 export function saveRsvpConfirmation(
+  choice: AttendanceChoice = 'attending',
   storage: StorageLike | null = typeof window !== 'undefined' ? window.localStorage : null,
   now: Date = new Date()
 ): RsvpConfirmationRecord {
   const record: RsvpConfirmationRecord = {
     confirmed: true,
+    choice,
     confirmedAt: now.toISOString(),
-    message: getWhatsAppRsvpMessage('attending'),
+    message: getWhatsAppRsvpMessage(choice),
   };
   try {
     storage?.setItem(RSVP_STORAGE_KEY, JSON.stringify(record));
@@ -76,7 +81,7 @@ export function saveRsvpConfirmation(
 }
 
 /**
- * Reads any previously saved attendance confirmation from localStorage.
+ * Reads any previously saved RSVP response from localStorage.
  */
 export function readRsvpConfirmation(
   storage: StorageLike | null = typeof window !== 'undefined' ? window.localStorage : null
@@ -86,13 +91,16 @@ export function readRsvpConfirmation(
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<RsvpConfirmationRecord>;
     if (parsed && parsed.confirmed === true && typeof parsed.confirmedAt === 'string') {
+      const choice: AttendanceChoice =
+        parsed.choice === 'declining' ? 'declining' : 'attending';
       return {
         confirmed: true,
+        choice,
         confirmedAt: parsed.confirmedAt,
         message:
           typeof parsed.message === 'string'
             ? parsed.message
-            : getWhatsAppRsvpMessage('attending'),
+            : getWhatsAppRsvpMessage(choice),
       };
     }
     return null;

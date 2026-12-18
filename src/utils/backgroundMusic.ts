@@ -1,6 +1,18 @@
-import { MUSIC_START_TIME_SEC } from '../constants/invitation';
+import { ASSETS, MUSIC_START_TIME_SEC } from '../constants/invitation';
 
 export type MusicPlaybackStatus = 'idle' | 'primed' | 'playing' | 'blocked' | 'ended';
+
+/**
+ * Returns the local MP3 asset URL with a W3C Media Fragment offset (#t=21)
+ * so browsers (including iOS Safari and Chrome) initialize at 00:21 natively.
+ */
+export function getBackgroundMusicSrc(
+  assetUrl: string = ASSETS.backgroundMusic,
+  startTimeSec: number = MUSIC_START_TIME_SEC
+): string {
+  const safeStart = Number.isFinite(startTimeSec) && startTimeSec > 0 ? Math.floor(startTimeSec) : 0;
+  return safeStart > 0 ? `${assetUrl}#t=${safeStart}` : assetUrl;
+}
 
 /**
  * Minimal HTMLAudioElement-compatible interface so the synchronization state machine
@@ -48,43 +60,55 @@ export interface BackgroundMusicController {
   getStatus: () => MusicPlaybackStatus;
   /**
    * Called synchronously inside the visitor's curtain-opening tap gesture.
-   * Unlocks mobile (iOS Safari / Android) audio playback while keeping sound strictly muted
-   * until the curtain-opening animation completes.
+   * Unlocks unmuted HTMLAudioElement playback for iOS Safari & Chrome, then immediately
+   * parks silently at 00:21 until the curtain-opening animation completes.
    */
   primeOnCurtainTap: () => void;
   /**
    * Called strictly when BOTH opening curtains finish their opening animation (`onComplete`).
-   * Seeks to exact 00:21 (21s), unmutes, and starts continuous playback until the track ends.
+   * Ensures unmuted audible playback starting at exact 00:21 and continuing until ended.
    */
   startAfterCurtainOpen: () => void;
   /**
-   * Fallback trigger used only if the browser blocked automatic playback.
+   * Fallback trigger used only if a browser restricts automatic playback.
    */
   playFromUserFallback: () => void;
   /**
-   * Cleans up event listeners when the root app unmounts.
+   * Cleans up event listeners and timers when the root app unmounts.
    */
   destroy: () => void;
 }
 
 /**
- * Coordinates a single persistent global audio element so that:
- * 1. The curtain tap unlocks mobile Safari/Chrome playback silently (muted).
- * 2. Audible playback begins strictly once curtains finish opening, at exact 00:21.
- * 3. The first 21 seconds are never heard.
- * 4. Playback never duplicates or restarts during scrolling, and stops naturally when ended.
+ * Coordinates a single persistent global HTMLAudioElement so that:
+ * 1. The curtain tap unlocks audible playback in iOS Safari & Chrome (unmuted play() in gesture,
+ *    never muted-autoplay which iOS Safari pauses when unmuted later).
+ * 2. Audio stays paused & parked at 00:21 while the curtains part, then begins audible playback
+ *    strictly once BOTH curtains have completely opened.
+ * 3. Playback always starts at exact 00:21 (never 00:00), never duplicates or restarts on scroll,
+ *    and continues naturally until the track ends.
+ * 4. If a browser blocks or pauses playback, status reliably transitions to 'blocked' so the
+ *    discreet fallback play button is displayed.
  */
 export function createBackgroundMusicController(
   audio: AudioElementLike,
   options?: {
     startTimeSec?: number;
+    watchdogMs?: number;
     onStatusChange?: (status: MusicPlaybackStatus) => void;
   }
 ): BackgroundMusicController {
   const startTimeSec = options?.startTimeSec ?? MUSIC_START_TIME_SEC;
+  const watchdogMs = options?.watchdogMs ?? 900;
+
   let status: MusicPlaybackStatus = 'idle';
-  let pendingStartAfterMetadata = false;
+  let curtainOpenCompleted = false;
+  let hasStartedAudiblePlayback = false;
+  let hasConfirmedStartOffset = false;
+  let isPausingAfterPrime = false;
+  let pendingPlayAfterMetadata = false;
   let destroyed = false;
+  let watchdogTimer: ReturnType<typeof setTimeout> | null = null;
 
   const setStatus = (next: MusicPlaybackStatus) => {
     if (status === next) return;
@@ -92,107 +116,194 @@ export function createBackgroundMusicController(
     options?.onStatusChange?.(next);
   };
 
-  // Ensure silent initial state so pre-21s audio can never leak
-  audio.muted = true;
-  audio.volume = 0;
+  const clearWatchdog = () => {
+    if (watchdogTimer !== null) {
+      clearTimeout(watchdogTimer);
+      watchdogTimer = null;
+    }
+  };
+
+  // Never mute the audio element: iOS Safari treats muted play() as muted-autoplay
+  // and blocks unmuting later outside a user gesture.
+  audio.muted = false;
+  audio.volume = 1;
+
+  const getTargetStart = (): number => resolveMusicStartTime(audio.duration, startTimeSec);
 
   const seekToStartTime = (): number => {
-    const target = resolveMusicStartTime(audio.duration, startTimeSec);
+    const target = getTargetStart();
     try {
       audio.currentTime = target;
     } catch {
-      // Ignore seek errors before metadata is ready; handled on loadedmetadata
+      // Ignore InvalidStateError before metadata loads; retried on loadedmetadata/canplay/playing
     }
     return target;
   };
 
-  const revealAudioAtExactStart = () => {
-    if (destroyed || status === 'playing' || status === 'ended') return;
-
-    const target = seekToStartTime();
-
-    const finishUnmuteAndPlay = () => {
-      if (destroyed || status === 'playing' || status === 'ended') return;
-
-      // Guard against any browser reverting currentTime to 0 before playback starts
-      if (audio.currentTime < target - 0.25) {
-        seekToStartTime();
+  const ensureStartOffsetApplied = () => {
+    if (hasConfirmedStartOffset || status === 'ended') return;
+    const target = getTargetStart();
+    if (target <= 0) {
+      hasConfirmedStartOffset = true;
+      return;
+    }
+    if (audio.currentTime >= target - 0.5) {
+      hasConfirmedStartOffset = true;
+      return;
+    }
+    if (audio.readyState >= 1) {
+      seekToStartTime();
+      if (audio.currentTime >= target - 0.5) {
+        hasConfirmedStartOffset = true;
       }
-
-      audio.muted = false;
-      audio.volume = 1;
-
-      if (!audio.paused && !audio.ended) {
-        setStatus('playing');
-        return;
-      }
-
-      try {
-        const result = audio.play();
-        if (result && typeof (result as Promise<void>).then === 'function') {
-          (result as Promise<void>).then(
-            () => {
-              if (!destroyed && status !== 'ended') {
-                setStatus('playing');
-              }
-            },
-            () => {
-              if (!destroyed && status !== 'ended') {
-                audio.muted = true;
-                audio.volume = 0;
-                setStatus('blocked');
-              }
-            }
-          );
-        } else {
-          setStatus('playing');
-        }
-      } catch {
-        audio.muted = true;
-        audio.volume = 0;
-        setStatus('blocked');
-      }
-    };
-
-    if (audio.seeking) {
-      let settled = false;
-      let fallbackTimer: ReturnType<typeof setTimeout> | null = null;
-      const onSeeked = () => {
-        if (settled) return;
-        settled = true;
-        if (fallbackTimer !== null) {
-          clearTimeout(fallbackTimer);
-          fallbackTimer = null;
-        }
-        audio.removeEventListener('seeked', onSeeked);
-        finishUnmuteAndPlay();
-      };
-      audio.addEventListener('seeked', onSeeked, { once: true });
-      fallbackTimer = setTimeout(onSeeked, 180);
-    } else {
-      finishUnmuteAndPlay();
     }
   };
 
+  const schedulePlaybackWatchdog = () => {
+    clearWatchdog();
+    if (watchdogMs <= 0) return;
+    watchdogTimer = setTimeout(() => {
+      watchdogTimer = null;
+      if (destroyed || !curtainOpenCompleted || status === 'ended') return;
+      if (audio.paused || audio.muted) {
+        setStatus('blocked');
+      }
+    }, watchdogMs);
+  };
+
+  const startAudiblePlayback = (fromUserGesture: boolean) => {
+    if (destroyed || status === 'ended') return;
+    if (hasStartedAudiblePlayback && !audio.paused && !audio.muted) {
+      setStatus('playing');
+      return;
+    }
+
+    audio.muted = false;
+    audio.volume = 1;
+
+    if (audio.readyState >= 1) {
+      if (!hasConfirmedStartOffset) {
+        seekToStartTime();
+      }
+    } else {
+      pendingPlayAfterMetadata = true;
+    }
+
+    hasStartedAudiblePlayback = true;
+
+    try {
+      const result = audio.play();
+      if (result && typeof (result as Promise<void>).then === 'function') {
+        (result as Promise<void>).then(
+          () => {
+            if (destroyed || status === 'ended') return;
+            ensureStartOffsetApplied();
+            audio.muted = false;
+            audio.volume = 1;
+            if (!audio.paused && !audio.muted) {
+              clearWatchdog();
+              setStatus('playing');
+            } else {
+              hasStartedAudiblePlayback = false;
+              setStatus('blocked');
+            }
+          },
+          () => {
+            if (destroyed || status === 'ended') return;
+            hasStartedAudiblePlayback = false;
+            setStatus('blocked');
+          }
+        );
+      } else {
+        ensureStartOffsetApplied();
+        if (!audio.paused && !audio.muted) {
+          clearWatchdog();
+          setStatus('playing');
+        } else if (!fromUserGesture) {
+          hasStartedAudiblePlayback = false;
+          setStatus('blocked');
+        }
+      }
+    } catch {
+      hasStartedAudiblePlayback = false;
+      setStatus('blocked');
+    }
+
+    schedulePlaybackWatchdog();
+  };
+
   const handleLoadedMetadata = () => {
-    if (destroyed) return;
-    if (status === 'primed' || pendingStartAfterMetadata) {
+    if (destroyed || status === 'ended') return;
+    if (!hasConfirmedStartOffset) {
       seekToStartTime();
     }
-    if (pendingStartAfterMetadata) {
-      pendingStartAfterMetadata = false;
-      revealAudioAtExactStart();
+    if (pendingPlayAfterMetadata && curtainOpenCompleted) {
+      pendingPlayAfterMetadata = false;
+      startAudiblePlayback(false);
+    }
+  };
+
+  const handleCanPlay = () => {
+    if (destroyed || status === 'ended') return;
+    if (!hasConfirmedStartOffset) {
+      ensureStartOffsetApplied();
+    }
+    if (pendingPlayAfterMetadata && curtainOpenCompleted && audio.paused) {
+      pendingPlayAfterMetadata = false;
+      startAudiblePlayback(false);
+    }
+  };
+
+  const handlePlaying = () => {
+    if (destroyed || status === 'ended') return;
+    if (!curtainOpenCompleted) {
+      // Still parting curtains — park silently at 00:21 until curtains finish opening
+      isPausingAfterPrime = true;
+      audio.pause();
+      isPausingAfterPrime = false;
+      seekToStartTime();
+      audio.volume = 1;
+      return;
+    }
+    ensureStartOffsetApplied();
+    audio.muted = false;
+    audio.volume = 1;
+    clearWatchdog();
+    hasStartedAudiblePlayback = true;
+    setStatus('playing');
+  };
+
+  const handlePause = () => {
+    if (destroyed || isPausingAfterPrime || status === 'ended' || audio.ended) return;
+    if (curtainOpenCompleted && status === 'playing') {
+      // Browser or OS unexpectedly paused playback -> show discreet fallback control
+      hasStartedAudiblePlayback = false;
+      setStatus('blocked');
     }
   };
 
   const handleEnded = () => {
     if (destroyed) return;
-    pendingStartAfterMetadata = false;
+    clearWatchdog();
+    pendingPlayAfterMetadata = false;
     setStatus('ended');
   };
 
+  const handleError = () => {
+    if (destroyed || status === 'ended') return;
+    clearWatchdog();
+    if (curtainOpenCompleted) {
+      hasStartedAudiblePlayback = false;
+      setStatus('blocked');
+    }
+  };
+
   audio.addEventListener('loadedmetadata', handleLoadedMetadata);
+  audio.addEventListener('canplay', handleCanPlay);
+  audio.addEventListener('playing', handlePlaying);
+  audio.addEventListener('pause', handlePause);
   audio.addEventListener('ended', handleEnded);
+  audio.addEventListener('error', handleError);
 
   return {
     getStatus: () => status,
@@ -203,78 +314,90 @@ export function createBackgroundMusicController(
       }
 
       setStatus('primed');
-      audio.muted = true;
+      // Keep muted = false so iOS Safari permanently blesses audible playback on this element.
+      // Setting volume = 0 silences Desktop/Android during the instantaneous unlock tick.
+      audio.muted = false;
       audio.volume = 0;
 
       if (audio.readyState >= 1) {
         seekToStartTime();
-      } else if (typeof audio.load === 'function') {
-        audio.load();
       }
 
-      // Invoke play() synchronously inside the tap gesture so iOS Safari blesses playback.
-      // Because audio is muted with volume=0, nothing is heard while curtains open.
       try {
         const result = audio.play();
-        if (result && typeof (result as Promise<void>).catch === 'function') {
-          (result as Promise<void>).catch(() => {
-            // Will be retried cleanly in startAfterCurtainOpen() or fall back to 'blocked'
-          });
+        if (result && typeof (result as Promise<void>).then === 'function') {
+          (result as Promise<void>).then(
+            () => {
+              if (destroyed || status === 'ended') return;
+              if (!curtainOpenCompleted) {
+                isPausingAfterPrime = true;
+                audio.pause();
+                isPausingAfterPrime = false;
+                if (audio.readyState >= 1) {
+                  seekToStartTime();
+                }
+                audio.volume = 1;
+              } else {
+                ensureStartOffsetApplied();
+                audio.muted = false;
+                audio.volume = 1;
+                hasStartedAudiblePlayback = true;
+                clearWatchdog();
+                setStatus('playing');
+              }
+            },
+            () => {
+              // Restore volume; startAfterCurtainOpen() will retry or surface the fallback button
+              audio.volume = 1;
+            }
+          );
+        } else if (!curtainOpenCompleted) {
+          isPausingAfterPrime = true;
+          audio.pause();
+          isPausingAfterPrime = false;
+          if (audio.readyState >= 1) {
+            seekToStartTime();
+          }
+          audio.volume = 1;
         }
       } catch {
-        // Handled cleanly in startAfterCurtainOpen()
+        audio.volume = 1;
       }
     },
 
     startAfterCurtainOpen: () => {
-      if (destroyed || status === 'playing' || status === 'ended') {
+      if (destroyed || status === 'ended') {
+        return;
+      }
+      curtainOpenCompleted = true;
+
+      if (status === 'playing' && !audio.paused && !audio.muted) {
         return;
       }
 
-      if (audio.readyState < 1) {
-        pendingStartAfterMetadata = true;
-        if (typeof audio.load === 'function') {
-          audio.load();
-        }
-        return;
-      }
-
-      pendingStartAfterMetadata = false;
-      revealAudioAtExactStart();
+      startAudiblePlayback(false);
     },
 
     playFromUserFallback: () => {
-      if (destroyed || status === 'playing' || status === 'ended') {
+      if (destroyed || status === 'ended') {
         return;
       }
-
-      if (audio.readyState < 1) {
-        pendingStartAfterMetadata = true;
-        audio.muted = true;
-        audio.volume = 0;
-        try {
-          const result = audio.play();
-          if (result && typeof (result as Promise<void>).catch === 'function') {
-            (result as Promise<void>).catch(() => {
-              setStatus('blocked');
-            });
-          }
-        } catch {
-          setStatus('blocked');
-        }
-        return;
-      }
-
-      pendingStartAfterMetadata = false;
-      revealAudioAtExactStart();
+      curtainOpenCompleted = true;
+      hasStartedAudiblePlayback = false;
+      startAudiblePlayback(true);
     },
 
     destroy: () => {
       if (destroyed) return;
       destroyed = true;
-      pendingStartAfterMetadata = false;
+      clearWatchdog();
+      pendingPlayAfterMetadata = false;
       audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      audio.removeEventListener('canplay', handleCanPlay);
+      audio.removeEventListener('playing', handlePlaying);
+      audio.removeEventListener('pause', handlePause);
       audio.removeEventListener('ended', handleEnded);
+      audio.removeEventListener('error', handleError);
     },
   };
 }

@@ -13,30 +13,41 @@ import {
 
 const EXPECTED_CONFIRMATION_MSG =
   'Ассаламу алейкум! Гүлжан бауырымның ақ дастарханына қуана баратынымды растаймын. Шақырғаныңызға рахмет💐';
+const EXPECTED_DECLINE_MSG =
+  'Ассаламу алейкум! Өкінішке орай, Гүлжан бауырымның 40 жас мерейтойына қатыса алмаймын. Мерейтойыңыз құтты болсын, ақ тілекпен! 💐';
 
-test('buildWhatsAppRsvpUrl formats official wa.me URL with phone number and exact new confirmation message', () => {
-  const url = buildWhatsAppRsvpUrl('attending', '+7 (701) 555-12-34');
+test('buildWhatsAppRsvpUrl formats official wa.me URL for both attending and declining responses', () => {
+  const attendingUrl = buildWhatsAppRsvpUrl('attending', '+7 (701) 555-12-34');
+  const decliningUrl = buildWhatsAppRsvpUrl('declining', '+7 (701) 555-12-34');
 
   assert.equal(getWhatsAppRsvpMessage('attending'), EXPECTED_CONFIRMATION_MSG);
+  assert.equal(getWhatsAppRsvpMessage('declining'), EXPECTED_DECLINE_MSG);
   assert.equal(
-    url,
+    attendingUrl,
     `https://wa.me/77015551234?text=${encodeURIComponent(EXPECTED_CONFIRMATION_MSG)}`
+  );
+  assert.equal(
+    decliningUrl,
+    `https://wa.me/77015551234?text=${encodeURIComponent(EXPECTED_DECLINE_MSG)}`
   );
 });
 
-test('configured host WHATSAPP_NUMBER (77021552222) builds official wa.me confirmation link with exact prefilled text', () => {
+test('configured host WHATSAPP_NUMBER (77021552222) builds official wa.me links for both buttons', () => {
   assert.equal(WHATSAPP_NUMBER, '77021552222');
   assert.equal(isWhatsAppNumberConfigured(WHATSAPP_NUMBER), true);
   assert.equal(normalizeWhatsAppNumber(WHATSAPP_NUMBER), '77021552222');
 
-  const url = buildWhatsAppRsvpUrl('attending');
   assert.equal(
-    url,
+    buildWhatsAppRsvpUrl('attending'),
     `https://wa.me/77021552222?text=${encodeURIComponent(EXPECTED_CONFIRMATION_MSG)}`
+  );
+  assert.equal(
+    buildWhatsAppRsvpUrl('declining'),
+    `https://wa.me/77021552222?text=${encodeURIComponent(EXPECTED_DECLINE_MSG)}`
   );
 });
 
-test('saveRsvpConfirmation and readRsvpConfirmation persist and restore attendance cleanly', () => {
+test('saveRsvpConfirmation and readRsvpConfirmation persist and restore both attendance choices cleanly', () => {
   const store = new Map<string, string>();
   const mockStorage = {
     getItem: (key: string) => store.get(key) ?? null,
@@ -47,14 +58,25 @@ test('saveRsvpConfirmation and readRsvpConfirmation persist and restore attendan
 
   assert.equal(readRsvpConfirmation(mockStorage), null);
 
-  const saved = saveRsvpConfirmation(mockStorage, new Date('2026-12-18T10:00:00.000Z'));
-  assert.equal(saved.confirmed, true);
-  assert.equal(saved.confirmedAt, '2026-12-18T10:00:00.000Z');
-  assert.equal(saved.message, EXPECTED_CONFIRMATION_MSG);
+  const savedAttending = saveRsvpConfirmation(
+    'attending',
+    mockStorage,
+    new Date('2026-12-18T10:00:00.000Z')
+  );
+  assert.equal(savedAttending.confirmed, true);
+  assert.equal(savedAttending.choice, 'attending');
+  assert.equal(savedAttending.message, EXPECTED_CONFIRMATION_MSG);
   assert.ok(store.has(RSVP_STORAGE_KEY));
+  assert.deepEqual(readRsvpConfirmation(mockStorage), savedAttending);
 
-  const restored = readRsvpConfirmation(mockStorage);
-  assert.deepEqual(restored, saved);
+  const savedDeclining = saveRsvpConfirmation(
+    'declining',
+    mockStorage,
+    new Date('2026-12-18T10:05:00.000Z')
+  );
+  assert.equal(savedDeclining.choice, 'declining');
+  assert.equal(savedDeclining.message, EXPECTED_DECLINE_MSG);
+  assert.deepEqual(readRsvpConfirmation(mockStorage), savedDeclining);
 });
 
 test('non-numeric placeholder gracefully falls back to official wa.me/?text= link', () => {

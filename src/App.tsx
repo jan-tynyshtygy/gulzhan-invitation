@@ -15,6 +15,7 @@ import { HummingbirdFlight } from './components/HummingbirdFlight';
 import { ASSETS, MUSIC_START_TIME_SEC } from './constants/invitation';
 import {
   createBackgroundMusicController,
+  getBackgroundMusicSrc,
   type BackgroundMusicController,
   type MusicPlaybackStatus,
 } from './utils/backgroundMusic';
@@ -105,7 +106,7 @@ export default function App() {
       {/* Single persistent global audio element: starts at exact 00:21 once curtains finish opening */}
       <audio
         ref={audioRef}
-        src={ASSETS.backgroundMusic}
+        src={getBackgroundMusicSrc(ASSETS.backgroundMusic, MUSIC_START_TIME_SEC)}
         preload="auto"
         playsInline
         data-testid="invitation-background-music"
