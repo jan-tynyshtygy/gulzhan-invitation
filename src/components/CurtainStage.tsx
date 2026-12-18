@@ -51,6 +51,23 @@ export function CurtainStage({
   const tapOverlayRef = useRef<HTMLButtonElement | null>(null);
   const hasTriggeredRef = useRef(initialMode === 'open');
   const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const safetyUnlockTimerRef = useRef<number | null>(null);
+
+  const finalizeOpenState = () => {
+    if (safetyUnlockTimerRef.current !== null) {
+      window.clearTimeout(safetyUnlockTimerRef.current);
+      safetyUnlockTimerRef.current = null;
+    }
+    if (curtainTitleRef.current) {
+      gsap.set(curtainTitleRef.current, { opacity: 0, visibility: 'hidden' });
+    }
+    if (curtainLayerRef.current) {
+      gsap.set(curtainLayerRef.current, { opacity: 0, visibility: 'hidden' });
+    }
+    setCurtainPhase('open');
+    setCurtainState('open');
+    onStateChange?.('open');
+  };
 
   const openCurtains = (instant = false) => {
     if (hasTriggeredRef.current && !instant) return;
@@ -71,9 +88,7 @@ export function CurtainStage({
       gsap.set(rightSheerRef.current, { xPercent: 110, scaleX: 0.66 });
       gsap.set(curtainLayerRef.current, { opacity: 0, visibility: 'hidden' });
       gsap.set(heroDepthRef.current, { scale: 1, y: 0, opacity: 1 });
-      setCurtainPhase('open');
-      setCurtainState('open');
-      onStateChange?.('open');
+      finalizeOpenState();
       return;
     }
 
@@ -82,15 +97,18 @@ export function CurtainStage({
     onStateChange?.('opening');
 
     const tl = gsap.timeline({
-      onComplete: () => {
-        gsap.set(curtainTitleRef.current, { opacity: 0, visibility: 'hidden' });
-        gsap.set(curtainLayerRef.current, { opacity: 0, visibility: 'hidden' });
-        setCurtainPhase('open');
-        setCurtainState('open');
-        onStateChange?.('open');
-      },
+      onComplete: finalizeOpenState,
     });
     tlRef.current = tl;
+
+    // Safeguard: guarantee scroll unlock even if browser throttles rAF in a backgrounded tab
+    safetyUnlockTimerRef.current = window.setTimeout(() => {
+      if (tlRef.current && tlRef.current.progress() < 1) {
+        tlRef.current.progress(1);
+      } else {
+        finalizeOpenState();
+      }
+    }, 4200);
 
     tl.addLabel('curtainsPart', 0);
 
@@ -233,6 +251,10 @@ export function CurtainStage({
 
     return () => {
       window.clearTimeout(timer);
+      if (safetyUnlockTimerRef.current !== null) {
+        window.clearTimeout(safetyUnlockTimerRef.current);
+        safetyUnlockTimerRef.current = null;
+      }
       tlRef.current?.kill();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -270,7 +292,9 @@ export function CurtainStage({
       <div
         ref={curtainLayerRef}
         data-testid="curtain-panels-layer"
-        className="pointer-events-none absolute inset-0 z-30 overflow-hidden"
+        className={`pointer-events-none ${
+          curtainState === 'open' ? 'absolute' : 'fixed'
+        } inset-0 z-30 overflow-hidden`}
         style={{ perspective: '1400px' }}
         aria-hidden={curtainState === 'open'}
       >
@@ -492,9 +516,11 @@ export function CurtainStage({
         onClick={() => openCurtains(false)}
         disabled={curtainState !== 'closed'}
         aria-label="Пердені ашу"
-        className={`absolute inset-0 z-40 w-full h-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C9A46B] ${
-          curtainState === 'closed' ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'
-        }`}
+        className={`${
+          curtainState === 'closed'
+            ? 'fixed inset-0 z-40 pointer-events-auto cursor-pointer'
+            : 'absolute inset-0 z-40 pointer-events-none'
+        } w-full h-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C9A46B]`}
       />
     </section>
   );

@@ -32,19 +32,9 @@ export function EventDetails() {
           {EVENT_INFO.dateFormatted}
         </p>
 
-        {/* Host Signature */}
-        <div className="mt-7 mb-9">
-          <p
-            className="font-serif text-[25px] sm:text-[31px] leading-[1.3] font-semibold italic text-[#5C1826] max-w-[440px] mx-auto"
-            style={{ textWrap: 'balance' }}
-          >
-            {EVENT_INFO.hostSignature}
-          </p>
-        </div>
-
         {/* Gold-Bordered Address Card (single elevation, warm pearl ivory) */}
         <div
-          className="relative rounded-[24px] border border-[#C9A46B]/75 bg-[#FFFDF9]/92 px-6 py-8 sm:px-9 sm:py-10"
+          className="relative mt-8 sm:mt-9 rounded-[24px] border border-[#C9A46B]/75 bg-[#FFFDF9]/92 px-6 py-8 sm:px-9 sm:py-10"
           style={{
             boxShadow: '0 18px 44px -20px rgba(84, 52, 32, 0.2)',
           }}

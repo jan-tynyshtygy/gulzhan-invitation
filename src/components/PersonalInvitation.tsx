@@ -10,20 +10,21 @@ export function PersonalInvitation() {
   return (
     <section
       aria-labelledby="personal-invitation-heading"
-      className="relative z-20 w-full px-6 sm:px-10 pt-10 sm:pt-14 pb-8 sm:pb-12"
+      className="relative z-20 w-full px-10 sm:px-10 pt-10 sm:pt-14 pb-8 sm:pb-12"
     >
       <div className="max-w-[540px] mx-auto text-center">
         <KazakhCrestDivider className="mb-8 sm:mb-10" />
 
         <h2
           id="personal-invitation-heading"
-          className="font-serif text-[34px] sm:text-[44px] leading-[1.15] font-semibold italic text-[#7A5634] mb-5 sm:mb-6"
+          className="font-serif text-[34px] sm:text-[44px] leading-[1.15] font-semibold italic tracking-[0.005em] text-[#6D4829] mb-5 sm:mb-6"
         >
           {INVITATION_COPY.personalGreeting}
         </h2>
 
         <p
-          className="font-serif text-[21px] sm:text-[25px] leading-[1.68] font-medium text-[#463126] max-w-[480px] mx-auto"
+          data-testid="personal-invitation-body"
+          className="font-serif text-[21px] sm:text-[26px] leading-[1.6] font-semibold italic tracking-[0.005em] text-[#6D4829] max-w-[300px] sm:max-w-[480px] mx-auto"
           style={{ textWrap: 'balance' }}
         >
           {INVITATION_COPY.personalBody}

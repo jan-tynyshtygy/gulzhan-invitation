@@ -10,11 +10,12 @@ export function MainMessage() {
   return (
     <section
       aria-label="Негізгі шақыру сөзі"
-      className="relative z-20 w-full px-7 sm:px-10 pt-10 sm:pt-14 pb-14 sm:pb-20"
+      className="relative z-20 w-full px-9 sm:px-10 pt-10 sm:pt-14 pb-14 sm:pb-20"
     >
-      <div className="max-w-[520px] mx-auto text-center">
+      <div className="max-w-[460px] sm:max-w-[520px] mx-auto text-center">
         <p
-          className="font-serif text-[21px] sm:text-[26px] leading-[1.68] font-medium text-[#3B2A22]"
+          data-testid="main-message-reflection"
+          className="font-serif text-[21px] sm:text-[26px] leading-[1.6] font-semibold italic tracking-[0.005em] text-[#6D4829]"
           style={{ textWrap: 'balance' }}
         >
           {INVITATION_COPY.mainMessageFirst}

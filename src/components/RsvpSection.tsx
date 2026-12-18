@@ -1,68 +1,125 @@
-import React from 'react';
-import { MessageCircle } from 'lucide-react';
+import React, { useState } from 'react';
 import { INVITATION_COPY } from '../constants/invitation';
-import { buildWhatsAppRsvpUrl } from '../utils/rsvp';
+import {
+  buildWhatsAppRsvpUrl,
+  readRsvpConfirmation,
+  saveRsvpConfirmation,
+} from '../utils/rsvp';
 import { KazakhCrestDivider } from './KazakhOrnaments';
 
 /**
- * Direct WhatsApp RSVP Confirmation Section.
- * - Zero Firebase, zero Firestore, zero local database or simulated submissions.
- * - Two luxury interactive links open official WhatsApp click-to-chat directly
- *   with pre-filled Kazakh confirmation messages using the single editable WHATSAPP_NUMBER.
+ * Refined Attendance Confirmation Section.
+ * - Displays the exact celebratory attendance message in warm ivory, champagne-gold,
+ *   and soft blush-pink styling.
+ * - Single confirmation button triggers the existing WhatsApp RSVP submission mechanism,
+ *   persists confirmation in localStorage, and reveals the warm thank-you message.
  */
 export function RsvpSection() {
+  const [isConfirmed, setIsConfirmed] = useState<boolean>(
+    () => readRsvpConfirmation() !== null
+  );
   const attendingUrl = buildWhatsAppRsvpUrl('attending');
-  const decliningUrl = buildWhatsAppRsvpUrl('declining');
+
+  const handleConfirmClick = () => {
+    saveRsvpConfirmation();
+    setIsConfirmed(true);
+  };
 
   return (
     <section
-      aria-labelledby="rsvp-heading"
+      aria-label="Қатысуды растау"
       data-testid="rsvp-section"
       className="relative z-20 w-full px-6 sm:px-10 py-12 sm:py-16"
     >
       <div className="max-w-[520px] mx-auto text-center">
         <KazakhCrestDivider className="mb-8" />
 
-        <h2
-          id="rsvp-heading"
-          className="font-serif text-[32px] sm:text-[42px] leading-[1.18] font-semibold text-[#3B2A22]"
-          style={{ textWrap: 'balance' }}
-        >
-          {INVITATION_COPY.rsvpHeading}
-        </h2>
-
-        <p className="mt-3 font-serif text-[19px] sm:text-[22px] text-[#6E5646]">
-          {INVITATION_COPY.rsvpSubtitle}
-        </p>
-
         <div
-          className="mt-8 rounded-[24px] border border-[#C9A46B]/65 bg-[#FFFDF9]/92 p-6 sm:p-8"
+          className="relative overflow-hidden rounded-[26px] border border-[#C9A46B]/70 bg-[#FFFDF9]/94 px-6 py-8 sm:px-9 sm:py-10"
           style={{
-            boxShadow: '0 18px 44px -20px rgba(84, 52, 32, 0.18)',
+            boxShadow:
+              '0 20px 48px -22px rgba(98, 56, 46, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.92)',
           }}
         >
-          <div className="flex flex-col gap-3.5">
+          {/* Soft blush-pink satin ambient glow inside ivory card */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 80% 65% at 50% 0%, rgba(246, 222, 229, 0.42) 0%, rgba(255, 253, 249, 0) 72%)',
+            }}
+          />
+
+          {/* Delicate champagne-gold inner corner hairlines */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-3.5 left-3.5 w-4 h-4 border-t border-l border-[#C9A46B]/65 rounded-tl-md"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-3.5 right-3.5 w-4 h-4 border-t border-r border-[#C9A46B]/65 rounded-tr-md"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-3.5 left-3.5 w-4 h-4 border-b border-l border-[#C9A46B]/65 rounded-bl-md"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-3.5 right-3.5 w-4 h-4 border-b border-r border-[#C9A46B]/65 rounded-br-md"
+          />
+
+          <div className="relative z-10 flex flex-col items-center">
+            <p
+              data-testid="rsvp-confirmation-text"
+              className="font-serif text-[21px] sm:text-[26px] leading-[1.6] font-semibold italic tracking-[0.005em] text-[#6D4829] max-w-[440px] mx-auto"
+              style={{ textWrap: 'balance' }}
+            >
+              {INVITATION_COPY.rsvpConfirmationText}
+            </p>
+
+            {/* Minimal champagne & blush-pink separator */}
+            <div
+              aria-hidden="true"
+              className="my-6 sm:my-7 h-px w-24 sm:w-32"
+              style={{
+                background:
+                  'linear-gradient(90deg, transparent 0%, #DFB4BD 25%, #C9A46B 50%, #DFB4BD 75%, transparent 100%)',
+              }}
+            />
+
             <a
               href={attendingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              data-testid="rsvp-whatsapp-yes"
-              className="w-full min-h-[54px] px-5 py-3.5 rounded-xl font-sans text-[15px] font-medium transition-all duration-200 flex items-center justify-center gap-2.5 bg-[#5C1826] text-[#FFFDF9] border border-[#C9A46B]/65 hover:bg-[#742031] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#C9A46B] shadow-[0_10px_24px_-10px_rgba(92,24,38,0.48)]"
+              onClick={handleConfirmClick}
+              data-testid="rsvp-confirm-button"
+              className="inline-flex items-center justify-center w-full sm:w-auto min-w-[240px] min-h-[54px] px-8 py-3.5 rounded-full font-serif text-[20px] sm:text-[22px] font-semibold tracking-[0.02em] text-[#5C2430] border border-[#C9A46B]/85 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#C9A46B]"
+              style={{
+                background:
+                  'linear-gradient(135deg, #FBF2F4 0%, #F5DDE3 48%, #F8E7DF 100%)',
+                boxShadow:
+                  '0 12px 28px -12px rgba(142, 74, 92, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
+              }}
             >
-              <MessageCircle className="w-4 h-4 text-[#E7CFA3] shrink-0" aria-hidden="true" />
-              <span>{INVITATION_COPY.rsvpYes}</span>
+              <span>{INVITATION_COPY.rsvpConfirmButton}</span>
             </a>
 
-            <a
-              href={decliningUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="rsvp-whatsapp-no"
-              className="w-full min-h-[54px] px-5 py-3.5 rounded-xl font-sans text-[15px] font-medium transition-all duration-200 flex items-center justify-center gap-2.5 bg-[#FBF7F0] text-[#4A3327] border border-[#C9A46B]/75 hover:bg-[#F4EAD9] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#C9A46B]"
-            >
-              <MessageCircle className="w-4 h-4 text-[#8C6430] shrink-0" aria-hidden="true" />
-              <span>{INVITATION_COPY.rsvpNo}</span>
-            </a>
+            {isConfirmed && (
+              <div
+                role="status"
+                aria-live="polite"
+                data-testid="rsvp-thank-you"
+                className="mt-6 w-full rounded-2xl border border-[#DFB4BD]/75 bg-[#FDF5F7]/90 px-5 py-4"
+              >
+                <p
+                  className="font-serif text-[19px] sm:text-[22px] leading-[1.52] font-semibold italic text-[#6D4829]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  {INVITATION_COPY.rsvpThankYouMessage}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>

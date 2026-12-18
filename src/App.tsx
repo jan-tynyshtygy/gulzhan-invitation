@@ -1,4 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CurtainStage, type CurtainState } from './components/CurtainStage';
 import { HeroPortrait } from './components/HeroPortrait';
 import { PersonalInvitation } from './components/PersonalInvitation';
@@ -10,12 +11,15 @@ import { CountdownTimer } from './components/CountdownTimer';
 import { RsvpSection } from './components/RsvpSection';
 import { FinalSection } from './components/FinalSection';
 import { HummingbirdFlight } from './components/HummingbirdFlight';
+import {
+  lockPageScroll,
+  shouldLockScrollForCurtainState,
+} from './utils/scrollLock';
 
 export default function App() {
   const pageRef = useRef<HTMLDivElement | null>(null);
   const clusterAnchorRef = useRef<HTMLDivElement | null>(null);
   const storyRef = useRef<HTMLDivElement | null>(null);
-  const [curtainState, setCurtainState] = useState<CurtainState>('closed');
 
   const initialCurtainMode = useMemo<'auto' | 'open' | 'stay-closed'>(() => {
     if (typeof window === 'undefined') return 'auto';
@@ -25,10 +29,30 @@ export default function App() {
     return 'auto';
   }, []);
 
+  const [curtainState, setCurtainState] = useState<CurtainState>(
+    initialCurtainMode === 'open' ? 'open' : 'closed'
+  );
+  const isScrollLocked = shouldLockScrollForCurtainState(curtainState);
+
+  useEffect(() => {
+    if (isScrollLocked) {
+      return lockPageScroll();
+    }
+
+    document.documentElement.dataset.scrollLocked = 'false';
+    const rafId = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => {
+      window.cancelAnimationFrame(rafId);
+    };
+  }, [isScrollLocked]);
+
   return (
     <div
       ref={pageRef}
       data-app-curtain-state={curtainState}
+      data-scroll-locked={isScrollLocked ? 'true' : 'false'}
       className="relative min-h-screen w-full bg-[#FBF7F0] text-[#3B2A22] overflow-x-clip"
     >
       {/* Subtle full-page warm ivory-pearl & soft blush satin ambient backdrop */}
