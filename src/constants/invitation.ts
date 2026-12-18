@@ -6,7 +6,11 @@ export const ASSETS = {
   hummingbirdBody: '/assets/aistudio/hummingbird_body.webp',
   hummingbirdWingNear: '/assets/aistudio/hummingbird_wing_near.webp',
   hummingbirdWingFar: '/assets/aistudio/hummingbird_wing_far.webp',
+  backgroundMusic: '/assets/aistudio/orda-sen-slu_b7ef27a4.mp3',
 } as const;
+
+/** Exact start offset in seconds (00:21) for the invitation background music. */
+export const MUSIC_START_TIME_SEC = 21;
 
 export const IMAGE_DIMENSIONS = {
   curtainPhoto: { width: 850, height: 1850 },

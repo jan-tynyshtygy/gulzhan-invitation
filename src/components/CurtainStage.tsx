@@ -9,6 +9,8 @@ export type CurtainPhase = 'closed' | 'parting' | 'open';
 interface CurtainStageProps {
   initialMode: 'auto' | 'open' | 'stay-closed';
   onStateChange?: (state: CurtainState) => void;
+  onCurtainTap?: () => void;
+  onCurtainOpenComplete?: () => void;
   children: React.ReactNode;
 }
 
@@ -32,6 +34,8 @@ const BLUSH_SATIN_PHOTO_FILTER =
 export function CurtainStage({
   initialMode,
   onStateChange,
+  onCurtainTap,
+  onCurtainOpenComplete,
   children,
 }: CurtainStageProps) {
   const [curtainState, setCurtainState] = useState<CurtainState>(
@@ -51,13 +55,8 @@ export function CurtainStage({
   const tapOverlayRef = useRef<HTMLButtonElement | null>(null);
   const hasTriggeredRef = useRef(initialMode === 'open');
   const tlRef = useRef<gsap.core.Timeline | null>(null);
-  const safetyUnlockTimerRef = useRef<number | null>(null);
 
   const finalizeOpenState = () => {
-    if (safetyUnlockTimerRef.current !== null) {
-      window.clearTimeout(safetyUnlockTimerRef.current);
-      safetyUnlockTimerRef.current = null;
-    }
     if (curtainTitleRef.current) {
       gsap.set(curtainTitleRef.current, { opacity: 0, visibility: 'hidden' });
     }
@@ -67,6 +66,7 @@ export function CurtainStage({
     setCurtainPhase('open');
     setCurtainState('open');
     onStateChange?.('open');
+    onCurtainOpenComplete?.();
   };
 
   const openCurtains = (instant = false) => {
@@ -100,15 +100,6 @@ export function CurtainStage({
       onComplete: finalizeOpenState,
     });
     tlRef.current = tl;
-
-    // Safeguard: guarantee scroll unlock even if browser throttles rAF in a backgrounded tab
-    safetyUnlockTimerRef.current = window.setTimeout(() => {
-      if (tlRef.current && tlRef.current.progress() < 1) {
-        tlRef.current.progress(1);
-      } else {
-        finalizeOpenState();
-      }
-    }, 4200);
 
     tl.addLabel('curtainsPart', 0);
 
@@ -236,29 +227,21 @@ export function CurtainStage({
       return;
     }
 
-    if (initialMode === 'stay-closed') {
-      setCurtainPhase('closed');
-      onStateChange?.('closed');
-      return;
-    }
-
     setCurtainPhase('closed');
     onStateChange?.('closed');
-    // Hold closed photorealistic curtain gracefully so guests admire the title, then fade title & part
-    const timer = window.setTimeout(() => {
-      openCurtains(false);
-    }, 1750);
 
     return () => {
-      window.clearTimeout(timer);
-      if (safetyUnlockTimerRef.current !== null) {
-        window.clearTimeout(safetyUnlockTimerRef.current);
-        safetyUnlockTimerRef.current = null;
-      }
       tlRef.current?.kill();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialMode]);
+
+  const handleCurtainTap = () => {
+    if (curtainState !== 'closed') return;
+    // Synchronously initiate audio unlock inside the visitor's tap gesture (iOS Safari / mobile)
+    onCurtainTap?.();
+    openCurtains(false);
+  };
 
   const panelWillChange = curtainState === 'opening' ? 'will-change-transform' : '';
 
@@ -513,7 +496,7 @@ export function CurtainStage({
       <button
         ref={tapOverlayRef}
         type="button"
-        onClick={() => openCurtains(false)}
+        onClick={handleCurtainTap}
         disabled={curtainState !== 'closed'}
         aria-label="Пердені ашу"
         className={`${

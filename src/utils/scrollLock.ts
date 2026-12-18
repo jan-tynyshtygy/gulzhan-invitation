@@ -127,7 +127,5 @@ export function lockPageScroll(): () => void {
     body.style.overscrollBehavior = prevBodyOverscroll;
     body.style.touchAction = prevBodyTouchAction;
     body.style.paddingRight = prevBodyPaddingRight;
-
-    window.scrollTo(0, 0);
   };
 }
